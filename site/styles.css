@@ -207,3 +207,8 @@ select:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 4px rg
 .more summary #week-summary { margin-left: .3rem; }
 .tools-strip .tool-link + .tool-link { margin-top: .6rem; }
 .hero-cal { width: 300px; height: auto; background: none; box-shadow: none; }
+
+/* VAT calculator */
+.result-actions { align-items: center; margin-top: 1rem; }
+.result-actions .btn { flex: 0 0 auto; }
+.copy-msg { font-size: .92rem; font-weight: 600; color: var(--teal); }

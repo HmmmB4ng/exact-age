@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>UAE VAT Calculator 2026: Add or Remove 5% VAT</title>
+  <meta name="description" content="Free UAE VAT calculator. Add 5% VAT to a price or take VAT out of a total, rounded to the fils as the FTA allows. Explains zero-rated and exempt supplies and the AED 375,000 registration threshold. No sign-up.">
+  <meta name="theme-color" content="#1d2a44">
+  <link rel="canonical" href="https://cjbarnes29.github.io/exact-age/uae-vat-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UAE VAT Calculator: add or remove 5% VAT">
+  <meta property="og:description" content="Price before VAT, VAT and total in one step. Rounded to the fils. Free, no sign-up.">
+  <meta property="og:url" content="https://cjbarnes29.github.io/exact-age/uae-vat-calculator/">
+  <meta property="og:image" content="https://cjbarnes29.github.io/exact-age/uae-vat-calculator/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#calc">Skip to calculator</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="UAE VAT Calculator home">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28"><path d="M6 3h20v26l-3.3-2.2L19.3 29 16 26.8 12.7 29l-3.4-2.2L6 29z" fill="#1d2a44"/><path d="M10 9h12M10 13h8" stroke="#fffdf8" stroke-width="2.2" stroke-linecap="round"/><circle cx="21.5" cy="20" r="6.5" fill="#f2a541"/><text x="21.5" y="23.2" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="8.5" fill="#1d2a44">5%</text></svg>
+        <span>VAT</span>
+      </a>
+      <nav aria-label="Site">
+        <a href="#rates">Rates</a>
+        <a href="../">More tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap hero-split">
+      <div>
+        <p class="kicker">UAE VAT 5% &middot; rules checked 20 Dec 2026</p>
+        <h1>Add or remove <em>UAE VAT</em></h1>
+        <p class="lede">Type a price. See the amount before VAT, the VAT and the total, rounded to the fils. Works both ways: add 5% to a price, or find the VAT inside a price that already includes it.</p>
+      </div>
+      <svg class="hero-art hero-cal" viewBox="0 0 300 260" width="300" height="260" aria-hidden="true">
+        <rect x="0" y="0" width="300" height="260" rx="22" fill="#efe7d8"/>
+        <path d="M58 20h150v214l-12.5-9-12.5 9-12.5-9-12.5 9-12.5-9-12.5 9-12.5-9-12.5 9-12.5-9-12.5 9-12.5-9-12.5 9z" fill="#fffdf8" stroke="#e4dccd" stroke-width="2"/>
+        <rect x="58" y="20" width="150" height="34" fill="#1d2a44"/>
+        <text x="133" y="43" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="16" fill="#fff">TAX INVOICE</text>
+        <g font-family="Georgia, serif" font-size="13" fill="#1d2a44">
+          <text x="72" y="82">Price</text><text x="194" y="82" text-anchor="end">100.00</text>
+          <text x="72" y="108">VAT 5%</text><text x="194" y="108" text-anchor="end" fill="#1f7a6d" font-weight="700">5.00</text>
+        </g>
+        <path d="M72 122h122" stroke="#c9bda8" stroke-width="2" stroke-dasharray="5 5"/>
+        <g font-family="Georgia, serif" font-weight="700" font-size="16" fill="#1d2a44"><text x="72" y="148">Total</text><text x="194" y="148" text-anchor="end">105.00</text></g>
+        <g fill="#e3f2ee"><rect x="72" y="166" width="58" height="10" rx="5"/><rect x="72" y="184" width="88" height="10" rx="5"/><rect x="72" y="202" width="40" height="10" rx="5"/></g>
+        <circle cx="238" cy="198" r="42" fill="#f2a541"/>
+        <circle cx="238" cy="198" r="42" fill="none" stroke="#1d2a44" stroke-width="3"/>
+        <text x="238" y="210" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="33" fill="#1d2a44">5%</text>
+        <path d="M214 48l14 14 26-26" fill="none" stroke="#e4572e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </section>
+
+    <section class="wrap calc-grid" id="calc" aria-label="VAT calculator">
+      <form id="v-form" class="card form-card" novalidate>
+        <fieldset class="seg">
+          <legend class="sr-only">What do you want to do?</legend>
+          <label><input type="radio" name="mode" value="add" checked> Add VAT</label>
+          <label><input type="radio" name="mode" value="remove"> Remove VAT</label>
+        </fieldset>
+
+        <div class="field">
+          <label for="amount" id="amount-label" data-add="Price before VAT (AED)" data-remove="Price including VAT (AED)">Price before VAT (AED)</label>
+          <div class="money">
+            <span aria-hidden="true">AED</span>
+            <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" required placeholder="e.g. 1,250" aria-describedby="amount-hint amount-error">
+          </div>
+          <p id="amount-hint" class="hint" data-add="The net price. We add the VAT on top." data-remove="The total the customer pays. We work out the VAT inside it.">The net price. We add the VAT on top.</p>
+          <p id="amount-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="treatment">How VAT applies</label>
+          <select id="treatment" name="treatment" aria-describedby="treatment-hint">
+            <option value="standard">Standard rate, 5%</option>
+            <option value="zero">Zero-rated, 0%</option>
+            <option value="exempt">Exempt, no VAT</option>
+          </select>
+          <p id="treatment-hint" class="hint">Not sure? Most things are 5%. See <a href="#rates">which supplies are 0% or exempt</a>.</p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary" id="go">Calculate</button>
+          <button type="reset" class="btn ghost">Clear</button>
+        </div>
+      </form>
+
+      <section id="result" class="card result-card" aria-live="polite" aria-atomic="true">
+        <div id="empty" class="empty">
+          <svg aria-hidden="true" viewBox="0 0 64 64" width="56" height="56"><circle cx="32" cy="32" r="28" fill="none" stroke="#c9bda8" stroke-width="3" stroke-dasharray="6 6"/><text x="32" y="38" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="17" fill="#1d2a44">5%</text></svg>
+          <p><strong>Your result will appear here.</strong><br>Type a price. The result updates as you type.</p>
+        </div>
+
+        <div id="filled" hidden>
+          <p class="result-label" id="r-label">Total including VAT</p>
+          <p class="total"><span class="cur">AED</span> <span id="r-big">0.00</span></p>
+          <p class="status ok" id="r-status"></p>
+
+          <table class="breakdown" id="r-table">
+            <caption>Breakdown</caption>
+            <thead><tr><th scope="col">Line</th><th scope="col">How</th><th scope="col">AED</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Price before VAT</th><td id="r-net-how"></td><td id="r-net"></td></tr>
+              <tr><th scope="row" id="r-vat-name">VAT 5%</th><td id="r-vat-how"></td><td id="r-vat"></td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row" colspan="2">Total including VAT</th><td id="r-gross"></td></tr></tfoot>
+          </table>
+          <p class="status warn" id="r-note" hidden></p>
+          <div class="actions result-actions">
+            <button type="button" class="btn ghost" id="copy">Copy breakdown</button>
+            <span id="copy-msg" class="copy-msg" role="status"></span>
+          </div>
+          <p class="fine">An estimate to help you check prices and invoices, not tax advice. The VAT treatment of a real supply depends on the law and the FTA&rsquo;s rules.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="wrap prose" id="how">
+      <h2>How UAE VAT is calculated</h2>
+      <p>The UAE charges VAT at a <strong>standard rate of 5%</strong> (Federal Decree-Law No. 8 of 2017, Article 3). The rate has not changed since VAT started on 1 January 2018.</p>
+      <ul>
+        <li><strong>Add VAT:</strong> VAT = price &times; 5%. Total = price + VAT. AED 1,250 + 5% = AED 62.50 VAT, total AED 1,312.50.</li>
+        <li><strong>Remove VAT:</strong> VAT = total &times; 5 &divide; 105. Price before VAT = total &minus; VAT. A total of AED 1,050 holds AED 50 VAT, so the price before VAT is AED 1,000.</li>
+        <li><strong>Do not take 5% off the total.</strong> 5% of AED 1,050 is AED 52.50, which is wrong. The VAT inside a VAT-inclusive price is about 4.76% of it.</li>
+        <li><strong>Rounding:</strong> VAT is rounded to the nearest fils (2 decimal places), with halves rounded up. AED 2.35 &times; 5% = 0.1175, shown as AED 0.12. The FTA allows this &ldquo;mathematical&rdquo; rounding on tax invoices.</li>
+        <li><strong>Small amounts:</strong> because of rounding, removing VAT from a total and adding it back can differ by 1 fils on very small prices (under about AED 1). Each result follows its own rule correctly.</li>
+      </ul>
+    </section>
+
+    <section class="wrap prose" id="rates">
+      <h2>Standard, zero-rated or exempt?</h2>
+      <p>Most goods and services in the UAE are charged at 5%. The law lists the supplies that are charged at 0% or are exempt. In both cases the customer pays no VAT, but they are treated differently for the business.</p>
+      <div class="two-col">
+        <div class="box ok">
+          <h3>Zero-rated (0%)</h3>
+          <p>VAT is charged at 0%. A registered business can still reclaim the VAT on its own costs. Examples from Article 45:</p>
+          <ul>
+            <li>Exports of goods and services outside the GCC VAT area.</li>
+            <li>International transport of passengers and goods.</li>
+            <li>Investment-grade gold, silver and platinum.</li>
+            <li>The first sale or lease of a new residential building within 3 years of completion.</li>
+            <li>Listed education (nurseries, schools, higher education) and preventive and basic healthcare.</li>
+            <li>Crude oil and natural gas.</li>
+          </ul>
+        </div>
+        <div class="box no">
+          <h3>Exempt (no VAT)</h3>
+          <p>No VAT is charged, and the business usually cannot reclaim the VAT on the costs linked to these supplies. Article 46 lists:</p>
+          <ul>
+            <li>Some financial services (for example interest on loans; fee-based banking services are usually 5%).</li>
+            <li>Sale or lease of residential buildings, except the zero-rated first supply.</li>
+            <li>Bare land.</li>
+            <li>Local passenger transport (for example buses and taxis inside the UAE).</li>
+          </ul>
+        </div>
+      </div>
+      <p>The details are set out in the Executive Regulation, and each category has conditions. If a business is unsure about a specific supply, the FTA&rsquo;s guides or a registered tax agent can confirm it.</p>
+    </section>
+
+    <section class="wrap prose" id="register">
+      <h2>Do I need to register for VAT?</h2>
+      <ul>
+        <li><strong>Must register:</strong> a UAE business whose taxable supplies and imports were more than <strong>AED 375,000</strong> in the last 12 months, or are expected to pass that within the next 30 days.</li>
+        <li><strong>May register:</strong> a business whose taxable supplies and imports, or taxable expenses, are more than <strong>AED 187,500</strong> over the same periods.</li>
+        <li>Foreign businesses without a UAE base can have to register whatever their sales, so check the FTA rules.</li>
+      </ul>
+      <p>Only a VAT-registered business may charge VAT. If a seller is not registered, the price you pay should have no VAT added.</p>
+    </section>
+
+    <section class="wrap prose" id="faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>Must prices in UAE shops include VAT?</summary><p>Yes. Article 38 of the VAT law says the advertised price of a taxable supply must include the tax. Use &ldquo;Remove VAT&rdquo; to see how much of a shelf price is VAT.</p></details>
+      <details><summary>Did anything change in UAE VAT in 2026?</summary><p>The 5% rate and the registration thresholds did not change. Amendments to the VAT law from 1 January 2026 (Federal Decree-Law No. 16 of 2025) and to the Executive Regulation from 1 October 2026 (Cabinet Decision No. 149 of 2026) changed procedures for businesses, such as reverse-charge records, refund time limits, input tax recovery and medical products. They do not change how 5% VAT is added or removed.</p></details>
+      <details><summary>How much VAT is in AED 100 including VAT?</summary><p>AED 4.76. The price before VAT is AED 95.24. (100 &times; 5 &divide; 105 = 4.7619, rounded to 4.76.)</p></details>
+      <details><summary>Is VAT charged on residential rent in the UAE?</summary><p>Usually not. Leasing a residential building is exempt, except the first supply of a new building within 3 years of completion, which is zero-rated. Commercial rent is normally 5%.</p></details>
+      <details><summary>Do you store the amounts I enter?</summary><p>No. The calculation happens on your device. Nothing is sent or saved. See the <a href="../privacy.html">privacy page</a>.</p></details>
+    </section>
+
+    <section class="wrap prose" id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://mof.gov.ae/wp-content/uploads/2025/12/Federal-Decree-Law-No.-8-of-2017-and-amendments-en-3.12.25.pdf" rel="noopener">Federal Decree-Law No. 8 of 2017 on VAT, with amendments</a> (Ministry of Finance, unofficial English translation): Article 3 (5% rate), Article 38 (prices include VAT), Article 45 (zero rate), Article 46 (exemptions).</li>
+        <li><a href="https://mof.gov.ae/en/public-finance/tax/vat/" rel="noopener">Ministry of Finance: Value Added Tax</a> (rate, zero-rated supplies, thresholds).</li>
+        <li><a href="https://tax.gov.ae/en/taxes/Vat/Vat.Topics/registration.for.vat.aspx" rel="noopener">Federal Tax Authority: Registration for VAT</a> (AED 375,000 and AED 187,500 thresholds).</li>
+        <li>FTA Public Clarification VATP006, Tax Invoices (rounding to the nearest fils), as summarised by <a href="https://www.mbgcorp.com/ae/insights/fta-public-clarification-vatp006-tax-invoices/" rel="noopener">MBG Corporate Services</a>.</li>
+        <li><a href="https://mof.gov.ae/en/news/ministry-of-finance-to-implement-vat-law-amendments-starting-january-2026/" rel="noopener">Ministry of Finance: VAT law amendments from January 2026</a> and <a href="https://kpmg.com/ae/en/insights/tax-insights/Cabinet-Decision-149-of-2026-aending-certain-provisions-of-the-vat-executive-regulation.html" rel="noopener">KPMG on Cabinet Decision No. 149 of 2026</a>.</li>
+      </ul>
+      <p class="fine">Rules checked on 20 December 2026.</p>
+    </section>
+
+    <section class="wrap prose tools-strip" aria-label="More free tools">
+      <h2>More free tools</h2>
+      <a class="tool-link" href="../uae-gratuity-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="2" y="9" width="28" height="19" rx="5" fill="#1f7a6d"/><rect x="2" y="9" width="28" height="6" rx="3" fill="#1d2a44"/><circle cx="23" cy="21" r="3.2" fill="#f2a541"/><rect x="11" y="4" width="10" height="7" rx="2" fill="none" stroke="#1d2a44" stroke-width="2.4"/></svg>
+        <div><strong>UAE gratuity calculator</strong><span>Estimate your end-of-service benefit under the UAE Labour Law.</span></div>
+      </a>
+      <a class="tool-link" href="../uae-working-days-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="3" y="6" width="26" height="23" rx="5" fill="#1d2a44"/><rect x="3" y="6" width="26" height="7" rx="3.5" fill="#1f7a6d"/><rect x="9" y="2" width="3" height="7" rx="1.5" fill="#f2a541"/><rect x="20" y="2" width="3" height="7" rx="1.5" fill="#f2a541"/><path d="M10 20.5l4 4 8-8" fill="none" stroke="#f2a541" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><strong>UAE working days calculator</strong><span>Count business days, skipping weekends and UAE public holidays.</span></div>
+      </a>
+      <a class="tool-link" href="../">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="3" y="6" width="26" height="23" rx="5" fill="#f2a541"/><rect x="3" y="6" width="26" height="8" rx="4" fill="#e4572e"/><rect x="9" y="2" width="3" height="8" rx="1.5" fill="#1d2a44"/><rect x="20" y="2" width="3" height="8" rx="1.5" fill="#1d2a44"/><circle cx="16" cy="21" r="4" fill="#1d2a44"/></svg>
+        <div><strong>Exact age calculator</strong><span>Your age in years, months and days, plus your Hijri age.</span></div>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A free calculator, not tax advice. VAT in the UAE is administered by the Federal Tax Authority.</p>
+      <p><a href="../">Age calculator</a> &middot; <a href="../uae-gratuity-calculator/">Gratuity calculator</a> &middot; <a href="../uae-working-days-calculator/">Working days calculator</a> &middot; <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="vat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
