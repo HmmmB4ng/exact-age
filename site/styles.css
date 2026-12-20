@@ -40,7 +40,7 @@ a { color: var(--teal); text-underline-offset: 3px; }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .brand { display: inline-flex; align-items: center; gap: .5rem; color: var(--ink); text-decoration: none; font: 700 1.2rem/1 var(--serif); }
 .site-header nav { display: flex; gap: 1rem; }
-.site-header nav a { color: var(--ink-soft); text-decoration: none; font-weight: 600; font-size: .95rem; padding: .5rem .25rem; }
+.site-header nav a { white-space: nowrap; color: var(--ink-soft); text-decoration: none; font-weight: 600; font-size: .95rem; padding: .5rem .25rem; }
 .site-header nav a:hover { color: var(--ink); text-decoration: underline; }
 
 /* Hero */
@@ -126,3 +126,51 @@ input[aria-invalid="true"] { border-color: var(--error); background: #fff7f6; }
 .site-footer p { margin: .25rem 0; }
 
 [hidden] { display: none !important; }
+
+/* ---- Shared additions for tool pages (gratuity calculator, Week 2) ---- */
+input[type="text"] {
+  width: 100%; min-height: 52px; padding: .7rem .9rem;
+  font: 600 1.1rem var(--sans); color: var(--ink);
+  background: #fff; border: 2px solid var(--line); border-radius: 12px;
+}
+input[type="text"]:hover { border-color: #cdbf9f; }
+input[type="text"]:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 4px rgba(242, 165, 65, .35); }
+.money { position: relative; }
+.money span { position: absolute; left: .9rem; top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--ink-soft); pointer-events: none; }
+.money input { padding-left: 3.6rem; }
+
+.kicker { margin: 0 0 .5rem; font-size: .85rem; font-weight: 700; letter-spacing: .04em; color: var(--teal); }
+.hero-split { display: grid; gap: 1rem; align-items: center; }
+.hero-art { display: none; width: 300px; height: auto; border-radius: 18px; box-shadow: var(--shadow); }
+@media (min-width: 820px) { .hero-split { grid-template-columns: 1fr auto; } .hero-art { display: block; } }
+
+.total { margin: 0; font: 700 clamp(2.4rem, 11vw, 3.6rem)/1.05 var(--serif); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.total .cur { font-size: .45em; color: var(--ink-soft); vertical-align: .55em; }
+.status { margin: .6rem 0 0; padding: .7rem .9rem; border-radius: 12px; font-weight: 600; font-size: .95rem; }
+.status.ok { background: #e3f2ee; color: #145a50; }
+.status.warn { background: #fff1dc; color: #7a4a00; }
+
+.breakdown { width: 100%; margin-top: 1rem; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.breakdown caption { text-align: left; font-weight: 700; padding-bottom: .4rem; }
+.breakdown th, .breakdown td { padding: .55rem .4rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.breakdown td:last-child, .breakdown thead th:last-child { text-align: right; white-space: nowrap; }
+.breakdown thead th { font-size: .8rem; color: var(--ink-soft); }
+.breakdown tfoot th, .breakdown tfoot td { font-weight: 700; border-bottom: 0; font-size: 1rem; }
+.breakdown td:nth-child(2) { color: var(--ink-soft); overflow-wrap: anywhere; }
+.fine { font-size: .85rem; color: var(--ink-soft); margin: .9rem 0 0; }
+
+.two-col { display: grid; gap: 1rem; max-width: none !important; }
+@media (min-width: 700px) { .two-col { grid-template-columns: 1fr 1fr; } }
+.box { border-radius: 14px; padding: 1rem 1.1rem; border: 1px solid var(--line); background: var(--paper); }
+.box h3 { margin-top: 0; }
+.box ul { margin: 0; padding-left: 1.1rem; }
+.box.ok { border-top: 5px solid var(--teal); }
+.box.no { border-top: 5px solid var(--coral); }
+.prose ul { padding-left: 1.2rem; }
+.prose li { margin-bottom: .35rem; }
+
+.tools-strip { margin-top: 2.5rem; }
+.tool-link { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.1rem; border-radius: 14px; background: var(--paper); border: 1px solid var(--line); color: var(--ink); text-decoration: none; max-width: 46rem; }
+.tool-link:hover { border-color: var(--ink); }
+.tool-link strong { display: block; }
+.tool-link span { color: var(--ink-soft); font-size: .92rem; }

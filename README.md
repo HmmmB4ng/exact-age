@@ -33,3 +33,8 @@ no accounts, no paid APIs, no tracking. Total size about 28 KB.
 
 ## Cost
 AED 0 / USD 0 so far. See `../TOTAL-BUDGET.md`.
+
+## Tools on this site
+- Age calculator (Week 1): `site/index.html`
+- UAE end-of-service gratuity calculator (Week 2): `site/uae-gratuity-calculator/`. Logic in `gratuity.js`, rules from UAE Federal Decree-Law No. 33 of 2021, Articles 51-52. Tests: `tests/gratuity.test.js`, `tests/gratuity.ui.check.js`.
+

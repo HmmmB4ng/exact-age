@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>UAE Gratuity Calculator 2026: End-of-Service Benefit Estimate</title>
+  <meta name="description" content="Free UAE end-of-service gratuity calculator for private-sector employees. Uses the current Labour Law (21 and 30 days' basic wage per year), handles unpaid leave and the two-year cap, and shows every step. No sign-up.">
+  <meta name="theme-color" content="#1d2a44">
+  <link rel="canonical" href="https://cjbarnes29.github.io/exact-age/uae-gratuity-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UAE Gratuity Calculator: see your end-of-service benefit">
+  <meta property="og:description" content="Uses the current UAE Labour Law, shows every step, no sign-up.">
+  <meta property="og:url" content="https://cjbarnes29.github.io/exact-age/uae-gratuity-calculator/">
+  <meta property="og:image" content="https://cjbarnes29.github.io/exact-age/uae-gratuity-calculator/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#calc">Skip to calculator</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="UAE Gratuity Calculator home">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28"><rect x="2" y="9" width="28" height="19" rx="5" fill="#1f7a6d"/><rect x="2" y="9" width="28" height="6" rx="3" fill="#1d2a44"/><circle cx="23" cy="21" r="3.2" fill="#f2a541"/><rect x="11" y="4" width="10" height="7" rx="2" fill="none" stroke="#1d2a44" stroke-width="2.4"/></svg>
+        <span>Gratuity</span>
+      </a>
+      <nav aria-label="Site">
+        <a href="#how">Guide</a>
+        <a href="../">Age tool</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap hero-split">
+      <div>
+        <p class="kicker">UAE private sector &middot; Labour Law 2021, checked Dec 2026</p>
+        <h1>What is your <em>end-of-service gratuity?</em></h1>
+        <p class="lede">Enter your dates and basic salary. You get an estimate under the UAE Labour Law, with every step of the sum shown so you can check it against your final settlement.</p>
+      </div>
+      <img class="hero-art" src="hero.webp" width="440" height="402" alt="" decoding="async">
+    </section>
+
+    <section class="wrap calc-grid" id="calc" aria-label="Gratuity calculator">
+      <form id="g-form" class="card form-card" novalidate>
+        <div class="field">
+          <label for="start">First day of work</label>
+          <input id="start" name="start" type="date" required aria-describedby="start-hint start-error">
+          <p id="start-hint" class="hint">The date on your labour contract when you started.</p>
+          <p id="start-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="last">Last working day</label>
+          <input id="last" name="last" type="date" required aria-describedby="last-hint last-error">
+          <p id="last-hint" class="hint">Can be in the future if you are planning ahead.</p>
+          <p id="last-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="basic">Monthly basic salary (AED)</label>
+          <div class="money">
+            <span aria-hidden="true">AED</span>
+            <input id="basic" name="basic" type="text" inputmode="decimal" autocomplete="off" required placeholder="e.g. 8,000" aria-describedby="basic-hint basic-error">
+          </div>
+          <p id="basic-hint" class="hint">Basic only, as written in your contract. Do not add housing, transport or other allowances.</p>
+          <p id="basic-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <details class="field more">
+          <summary>Unpaid leave days <span class="opt">(optional)</span></summary>
+          <label for="unpaid">Total unpaid days of absence</label>
+          <input id="unpaid" name="unpaid" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="unpaid-hint unpaid-error">
+          <p id="unpaid-hint" class="hint">Unpaid days do not count as service under the law. Paid annual and sick leave still count.</p>
+          <p id="unpaid-error" class="error" role="alert" hidden></p>
+        </details>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Calculate gratuity</button>
+          <button type="reset" class="btn ghost">Clear</button>
+        </div>
+      </form>
+
+      <section id="result" class="card result-card" aria-live="polite" aria-atomic="true">
+        <div id="empty" class="empty">
+          <svg aria-hidden="true" viewBox="0 0 64 64" width="56" height="56"><circle cx="32" cy="32" r="28" fill="none" stroke="#c9bda8" stroke-width="3" stroke-dasharray="6 6"/><text x="32" y="38" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="16" fill="#1d2a44">AED</text></svg>
+          <p><strong>Your estimate will appear here.</strong><br>Fill in the form, then press Calculate.</p>
+        </div>
+
+        <div id="filled" hidden>
+          <p class="result-label">Estimated gratuity</p>
+          <p class="total"><span class="cur">AED</span> <span id="r-total">0</span></p>
+          <p class="status" id="r-status"></p>
+
+          <dl class="stats">
+            <div><dt>Service counted</dt><dd id="r-service"></dd></div>
+            <div><dt>Daily basic wage</dt><dd id="r-daily"></dd></div>
+            <div><dt>Unpaid days removed</dt><dd id="r-unpaid"></dd></div>
+            <div><dt>Two-year cap</dt><dd id="r-cap"></dd></div>
+          </dl>
+
+          <table class="breakdown" id="r-table">
+            <caption>How it adds up</caption>
+            <thead><tr><th scope="col">Part of service</th><th scope="col">Sum</th><th scope="col">AED</th></tr></thead>
+            <tbody>
+              <tr id="row-first"><th scope="row">First 5 years</th><td id="r-first-sum"></td><td id="r-first"></td></tr>
+              <tr id="row-later"><th scope="row">After 5 years</th><td id="r-later-sum"></td><td id="r-later"></td></tr>
+              <tr id="row-cap" hidden><th scope="row">Cap applied</th><td>Limited to 24 months' basic</td><td id="r-capamt"></td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row" colspan="2">Estimated total</th><td id="r-total2"></td></tr></tfoot>
+          </table>
+          <p class="fine">An estimate, not legal advice. Your employer may lawfully deduct amounts you owe, and your contract or a court can change the final figure.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="wrap prose" id="covers">
+      <h2>Who this calculator is for</h2>
+      <div class="two-col">
+        <div class="box ok">
+          <h3>Covered</h3>
+          <ul>
+            <li>Non-UAE nationals in the <strong>private sector</strong>, on the federal Labour Law (mainland and most free zones).</li>
+            <li><strong>Full-time</strong> employees paid a monthly basic salary.</li>
+            <li>Leaving for any reason: resignation, end of contract or termination.</li>
+          </ul>
+        </div>
+        <div class="box no">
+          <h3>Not covered</h3>
+          <ul>
+            <li><strong>UAE and GCC nationals</strong>: covered by pension and social security law instead.</li>
+            <li><strong>DIFC and ADGM</strong> employees: these financial free zones have their own employment laws.</li>
+            <li>Part-time, job-sharing, piece-rate and other flexible work patterns.</li>
+            <li>Domestic workers (separate law), government employees, and staff in an employer's alternative savings scheme.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap prose" id="how">
+      <h2>How UAE gratuity is calculated</h2>
+      <p>Under <strong>Federal Decree-Law No. 33 of 2021</strong> (the UAE Labour Law), a full-time foreign employee with at least one year of continuous service gets end-of-service pay based on their <strong>last basic salary</strong>:</p>
+      <ul>
+        <li><strong>21 days' basic wage</strong> for each of the first five years.</li>
+        <li><strong>30 days' basic wage</strong> for each year after five.</li>
+        <li>Part of a year is paid <strong>in proportion</strong>, once you pass one full year.</li>
+        <li><strong>Unpaid days of absence</strong> are not counted as service.</li>
+        <li>The total <strong>cannot exceed two years' wage</strong>.</li>
+      </ul>
+      <h3>Worked example</h3>
+      <p>Basic salary AED 12,000, eight years of service. Daily basic wage is 12,000 &divide; 30 = AED 400.</p>
+      <p>First five years: 21 &times; 400 &times; 5 = AED 42,000. Next three years: 30 &times; 400 &times; 3 = AED 36,000. <strong>Total: AED 78,000.</strong></p>
+      <h3>Choices this calculator makes</h3>
+      <ul>
+        <li><strong>Daily wage = monthly basic &divide; 30.</strong> This is the method used in the published examples. Some employers use basic &times; 12 &divide; 365 instead, which gives about 1.4% less.</li>
+        <li><strong>Your last working day counts</strong> as a day of service.</li>
+        <li><strong>Leftover days</strong> after whole months count as a share of 365.</li>
+        <li><strong>The cap</strong> is applied as 24 months of basic salary.</li>
+        <li><strong>The same rules for all years.</strong> The law changed on 2 February 2022. If part of your service was before that and you resigned, older rules may matter in a dispute. Ask MOHRE.</li>
+      </ul>
+    </section>
+
+    <section class="wrap prose" id="faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>Do I lose gratuity if I resign?</summary><p>Not under the current law. Article 51 gives the same 21 and 30 days whether you resign or your employer ends the contract, as long as you have at least one year of continuous service.</p></details>
+      <details><summary>Is gratuity based on basic or full salary?</summary><p>Basic salary only. Housing, transport and other allowances are not included.</p></details>
+      <details><summary>What if I worked less than one year?</summary><p>No gratuity is due under the law until you complete one year of continuous service.</p></details>
+      <details><summary>When must my employer pay it?</summary><p>MOHRE says all end-of-service dues should be paid within 14 days of the contract ending. If they are not, you can file a complaint with MOHRE (call 80084 or use the MOHRE app).</p></details>
+      <details><summary>Does this site store my salary?</summary><p>No. The calculation happens on your device. Nothing you type is sent anywhere or saved. See the <a href="../privacy.html">privacy page</a>.</p></details>
+    </section>
+
+    <section class="wrap prose" id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.mohre.gov.ae/assets/download/3bde4984/Federal%20Decree-Law%20No.%2033%20of%202021%20Regarding%20the%20Regulation%20of%20Employment%20Relationship%20and%20its%20amendments_638990571068264034.pdf.aspx" rel="noopener">Federal Decree-Law No. 33 of 2021 and its amendments</a>, Articles 51 and 52 (MOHRE).</li>
+        <li><a href="https://u.ae/en/information-and-services/jobs/employment-in-the-private-sector/end-of-service-benefits-for-employees-in-the-private-sector" rel="noopener">End of service benefits for employees in the private sector</a> (UAE government portal).</li>
+        <li><a href="https://gulfnews.com/living-in-uae/ask-us/uae-gratuity-calculator-what-are-your-end-of-service-dues-1.1681396008992" rel="noopener">Gulf News worked examples, citing MOHRE</a> (daily wage and 14-day payment rule).</li>
+      </ul>
+      <p class="fine">Rules checked on 20 December 2026, including the labour law amendments announced on 17 December 2026, which did not change gratuity.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>This is a free estimate tool, not legal advice. For a binding answer, contact MOHRE or a qualified lawyer.</p>
+      <p><a href="../">Age calculator</a> &middot; <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="gratuity.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
