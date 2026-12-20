@@ -227,3 +227,9 @@ select:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 4px rg
 .sched { font-size: .85rem; }
 .sched th, .sched td { text-align: right; white-space: nowrap; }
 .sched td:nth-child(2) { color: var(--ink); }
+
+/* Home loan calculator */
+.seg.small label { font-size: .88rem; line-height: 1.15; text-align: center; padding: .2rem .4rem; }
+.limits { margin-top: 1rem; }
+.limits tr.binding th, .limits tr.binding td { color: var(--ink); font-weight: 700; }
+@media (max-width: 599px) { .hl-table tr > :nth-child(2) { display: none; } }

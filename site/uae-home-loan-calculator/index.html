@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>UAE Home Loan Calculator 2026: How Much Can I Borrow and Cash Needed</title>
+  <meta name="description" content="Free UAE mortgage calculator. See the most you can borrow under Central Bank rules (loan-to-value, 50% debt burden, 25 years), your monthly instalment, and the cash you need upfront in Dubai: down payment, 4% DLD fee, trustee, agent and bank fees. No sign-up.">
+  <meta name="theme-color" content="#1d2a44">
+  <link rel="canonical" href="https://cjbarnes29.github.io/exact-age/uae-home-loan-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UAE Home Loan Calculator: how much can you borrow, and how much cash you need">
+  <meta property="og:description" content="Central Bank mortgage limits, monthly instalment and every upfront fee for buying a home in Dubai. Free, no sign-up.">
+  <meta property="og:url" content="https://cjbarnes29.github.io/exact-age/uae-home-loan-calculator/">
+  <meta property="og:image" content="https://cjbarnes29.github.io/exact-age/uae-home-loan-calculator/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#calc">Skip to calculator</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="UAE Home Loan Calculator home">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28"><path d="M4 15L16 4l12 11v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#1d2a44"/><rect x="13" y="19" width="6" height="10" rx="1.5" fill="#f2a541"/><circle cx="25" cy="8" r="2.6" fill="#e4572e"/></svg>
+        <span>Home Loan</span>
+      </a>
+      <nav aria-label="Site">
+        <a href="#rules">Rules</a>
+        <a href="../">More tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap hero-split">
+      <div>
+        <p class="kicker">UAE Central Bank &amp; Dubai Land Department &middot; checked 20 Dec 2026</p>
+        <h1>How much home can you <em>really</em> afford?</h1>
+        <p class="lede">Enter the price and your income. See the most a UAE bank may lend you under Central Bank rules, your monthly instalment, and the cash you need on the day: down payment plus all the fees.</p>
+      </div>
+      <svg class="hero-art hero-cal" viewBox="0 0 300 260" width="300" height="260" aria-hidden="true">
+        <rect x="0" y="0" width="300" height="260" rx="22" fill="#efe7d8"/>
+        <path d="M40 120L120 52l80 68v96a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8z" fill="#1d2a44"/>
+        <rect x="102" y="160" width="36" height="64" rx="5" fill="#f2a541"/>
+        <rect x="58" y="134" width="28" height="26" rx="4" fill="#fffdf8"/>
+        <rect x="154" y="134" width="28" height="26" rx="4" fill="#fffdf8"/>
+        <circle cx="236" cy="96" r="44" fill="#fffdf8" stroke="#e4dccd" stroke-width="3"/>
+        <path d="M236 96V52a44 44 0 0 1 41.8 57.6z" fill="#e4572e"/>
+        <path d="M236 96l41.8 13.6A44 44 0 1 1 236 52z" fill="#1f7a6d"/>
+        <g font-family="system-ui, sans-serif" font-weight="700">
+          <text x="252" y="80" font-size="13" fill="#fffdf8">20%</text>
+          <text x="214" y="112" font-size="13" fill="#fffdf8">80%</text>
+        </g>
+        <text x="236" y="160" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#46536b">loan vs down payment</text>
+        <circle cx="244" cy="210" r="20" fill="#f2a541"/>
+        <text x="244" y="216" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="16" fill="#1d2a44">AED</text>
+      </svg>
+    </section>
+
+    <section class="wrap calc-grid" id="calc" aria-label="Home loan calculator">
+      <form id="home-form" class="card form-card" novalidate>
+        <fieldset class="seg" aria-label="Residency">
+          <legend class="sr-only">Residency</legend>
+          <label><input type="radio" name="residency" value="expat" checked> Expat resident</label>
+          <label><input type="radio" name="residency" value="national"> UAE national</label>
+        </fieldset>
+        <fieldset class="seg small" aria-label="Which home">
+          <legend class="sr-only">Which home</legend>
+          <label><input type="radio" name="home" value="first" checked> First home to live in</label>
+          <label><input type="radio" name="home" value="second"> Second home or investment</label>
+        </fieldset>
+        <fieldset class="seg" aria-label="Property status">
+          <legend class="sr-only">Property status</legend>
+          <label><input type="radio" name="stage" value="ready" checked> Ready</label>
+          <label><input type="radio" name="stage" value="offplan"> Off-plan</label>
+        </fieldset>
+
+        <div class="field">
+          <label for="price">Property price (AED)</label>
+          <div class="money">
+            <span aria-hidden="true">AED</span>
+            <input id="price" name="price" type="text" inputmode="decimal" autocomplete="off" required placeholder="e.g. 1,500,000" aria-describedby="price-hint price-error">
+          </div>
+          <p id="price-hint" class="hint">The agreed purchase price.</p>
+          <p id="price-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="income">Monthly gross income (AED)</label>
+          <div class="money">
+            <span aria-hidden="true">AED</span>
+            <input id="income" name="income" type="text" inputmode="decimal" autocomplete="off" required placeholder="e.g. 30,000" aria-describedby="income-hint income-error">
+          </div>
+          <p id="income-hint" class="hint">Salary plus regular income, before deductions. Add a co-borrower&rsquo;s if you apply together.</p>
+          <p id="income-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="debts">Other monthly loan payments (AED) <span class="opt">(optional)</span></label>
+          <div class="money">
+            <span aria-hidden="true">AED</span>
+            <input id="debts" name="debts" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2,500" aria-describedby="debts-hint debts-error">
+          </div>
+          <p id="debts-hint" class="hint">Car and personal loan instalments. Many banks also count 5% of your credit card limits.</p>
+          <p id="debts-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="rate">Interest rate (% a year)</label>
+          <input id="rate" name="rate" type="text" inputmode="decimal" autocomplete="off" required placeholder="e.g. 4.25" aria-describedby="rate-hint rate-error">
+          <p id="rate-hint" class="hint">The rate from a bank&rsquo;s offer or website. Rates change often.</p>
+          <p id="rate-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="years">Loan term (years)</label>
+          <input id="years" name="years" type="text" inputmode="numeric" autocomplete="off" required value="25" aria-describedby="years-hint years-error">
+          <p id="years-hint" class="hint">At most 25 years in the UAE.</p>
+          <p id="years-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <details class="more" id="more">
+          <summary>Loan amount, age and fees <span class="opt">(optional)</span></summary>
+          <div class="field">
+            <label for="loan">Loan you want (AED)</label>
+            <div class="money">
+              <span aria-hidden="true">AED</span>
+              <input id="loan" name="loan" type="text" inputmode="decimal" autocomplete="off" placeholder="Empty = the maximum" aria-describedby="loan-hint loan-error">
+            </div>
+            <p id="loan-hint" class="hint">Leave empty to use the most you can borrow. Enter 0 for a cash purchase.</p>
+            <p id="loan-error" class="error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="age">Your age today</label>
+            <input id="age" name="age" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 35" aria-describedby="age-hint age-error">
+            <p id="age-hint" class="hint">Shows your age at the last payment. Each bank sets its own age limit.</p>
+            <p id="age-error" class="error" role="alert" hidden></p>
+          </div>
+          <fieldset class="seg small" aria-describedby="transfer-hint">
+            <legend class="sr-only">Who pays the 4% DLD transfer fee</legend>
+            <label><input type="radio" name="transfer" value="buyer" checked> I pay all 4%</label>
+            <label><input type="radio" name="transfer" value="split"> Split 2% / 2%</label>
+          </fieldset>
+          <p id="transfer-hint" class="hint type-hint">Buyers usually pay the whole Dubai Land Department fee; it can be agreed in the sale contract.</p>
+          <div class="field">
+            <label for="agent">Agent commission (% of the price)</label>
+            <input id="agent" name="agent" type="text" inputmode="decimal" autocomplete="off" value="2" aria-describedby="agent-hint agent-error">
+            <p id="agent-hint" class="hint">Usually about 2%, plus VAT. Enter 0 if you buy without an agent.</p>
+            <p id="agent-error" class="error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="bankFee">Bank processing fee (% of the loan)</label>
+            <input id="bankFee" name="bankFee" type="text" inputmode="decimal" autocomplete="off" value="1" aria-describedby="bankFee-hint bankFee-error">
+            <p id="bankFee-hint" class="hint">Often 0.5% to 1%, plus VAT; some banks waive it.</p>
+            <p id="bankFee-error" class="error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="valuation">Valuation fee (AED, before VAT)</label>
+            <div class="money">
+              <span aria-hidden="true">AED</span>
+              <input id="valuation" name="valuation" type="text" inputmode="decimal" autocomplete="off" value="3,000" aria-describedby="valuation-hint valuation-error">
+            </div>
+            <p id="valuation-hint" class="hint">Usually AED 2,500 to 3,500. The bank&rsquo;s valuer checks the price.</p>
+            <p id="valuation-error" class="error" role="alert" hidden></p>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button type="submit" class="btn primary" id="go">Calculate</button>
+          <button type="reset" class="btn ghost">Clear</button>
+        </div>
+      </form>
+
+      <section id="result" class="card result-card" aria-live="polite" aria-atomic="true">
+        <div id="empty" class="empty">
+          <svg aria-hidden="true" viewBox="0 0 64 64" width="56" height="56"><circle cx="32" cy="32" r="28" fill="none" stroke="#c9bda8" stroke-width="3" stroke-dasharray="6 6"/><path d="M18 34l14-12 14 12v12H18z" fill="none" stroke="#f2a541" stroke-width="4" stroke-linejoin="round"/></svg>
+          <p><strong>Your result will appear here.</strong><br>Enter the price, your income and the rate. The result updates as you type.</p>
+        </div>
+
+        <div id="filled" hidden>
+          <p class="result-label">Cash you need upfront</p>
+          <p class="total"><span class="cur">AED</span> <span id="r-cash">0.00</span></p>
+          <p class="status ok" id="r-status"></p>
+
+          <dl class="stats">
+            <div><dt id="r-loan-label">Most you can borrow</dt><dd id="r-loan"></dd></div>
+            <div><dt>Monthly instalment</dt><dd id="r-emi"></dd></div>
+            <div><dt>Down payment</dt><dd id="r-down"></dd></div>
+            <div><dt>Debt burden</dt><dd id="r-dbr"></dd></div>
+          </dl>
+
+          <table class="breakdown limits hl-table">
+            <caption>What limits your loan</caption>
+            <thead><tr><th scope="col">Limit</th><th scope="col">Rule</th><th scope="col">Up to</th></tr></thead>
+            <tbody id="l-rows"></tbody>
+          </table>
+
+          <table class="breakdown hl-table">
+            <caption>Cash needed on the day</caption>
+            <thead><tr><th scope="col">Item</th><th scope="col">How</th><th scope="col">AED</th></tr></thead>
+            <tbody id="c-rows"></tbody>
+            <tfoot><tr><th scope="row">Total cash</th><td>Down payment + fees</td><td id="c-total"></td></tr></tfoot>
+          </table>
+
+          <table class="breakdown hl-table">
+            <caption>The loan over time</caption>
+            <tbody id="t-rows"></tbody>
+          </table>
+
+          <p class="status warn" id="r-warn" hidden></p>
+
+          <div class="actions result-actions">
+            <button type="button" class="btn ghost" id="copy">Copy summary</button>
+            <span id="copy-msg" class="copy-msg" role="status"></span>
+          </div>
+          <p class="fine">An estimate, not financial advice and not a loan offer. Fees are Dubai figures for a ready property; other emirates and off-plan purchases differ. Banks can lend less than the legal maximum, and the bank&rsquo;s Key Facts Statement is what counts.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="wrap prose" id="how">
+      <h2>A worked example</h2>
+      <p>An expat buys a first home in Dubai for <strong>AED 1,500,000</strong>, earns <strong>AED 30,000</strong> a month, has no other loans, and is offered <strong>4.5%</strong> over <strong>25 years</strong>.</p>
+      <ol>
+        <li><strong>Loan-to-value:</strong> 80% of 1,500,000 = <strong>AED 1,200,000</strong>.</li>
+        <li><strong>Debt burden:</strong> half the income is AED 15,000 a month, which at 4.5% over 25 years would repay about AED 2,698,654.</li>
+        <li><strong>Income multiple:</strong> 7 &times; 360,000 a year = AED 2,520,000.</li>
+        <li>The lowest is the loan-to-value limit, so the most the bank may lend is <strong>AED 1,200,000</strong> and the down payment is <strong>AED 300,000</strong>. The monthly instalment is about <strong>AED 6,669.99</strong>, 22% of income.</li>
+        <li><strong>Cash on the day:</strong> AED 300,000 down + 60,000 DLD fee (4%) + 4,200 trustee + 270 title deed + 31,500 agent (2% + VAT) + 3,270 mortgage registration + 4,200 mortgage trustee + 12,600 bank fee (1% + VAT) + 3,150 valuation = <strong>AED 419,190</strong>, or about 28% of the price.</li>
+      </ol>
+      <p>So the fees alone add about 8% on top of the 20% down payment. Banks cannot lend you the fees, so plan for both.</p>
+    </section>
+
+    <section class="wrap prose" id="rules">
+      <h2>The UAE rules that matter</h2>
+      <div class="two-col">
+        <div class="box ok">
+          <h3>How much a bank may lend</h3>
+          <ul>
+            <li><strong>Loan-to-value</strong>, first home to live in: expats 80% up to AED 5 million, 70% above; UAE nationals 85% up to AED 5 million, 75% above.</li>
+            <li>Second home or investment: expats 60%, nationals 65%. Off-plan: 50% for everyone.</li>
+            <li><strong>Debt burden</strong>: all your loan payments together at most 50% of gross income. Banks should also check you could pay if rates rose 2 to 4 points.</li>
+            <li><strong>Income</strong>: at most 7 times annual income for expats, 8 times for nationals.</li>
+            <li><strong>Term</strong>: at most 25 years. Each bank sets its own age limit for the last payment.</li>
+          </ul>
+          <p class="fine">CBUAE Regulation 31/2013 regarding Mortgage Loans, Article 3, as amended to 2020. For expats the rule says &ldquo;less than&rdquo; and &ldquo;more than&rdquo; AED 5 million; this calculator uses 80% at exactly 5 million.</p>
+        </div>
+        <div class="box no">
+          <h3>Fees in Dubai (ready property)</h3>
+          <ul>
+            <li><strong>DLD transfer fee</strong>: 4% of the price. The DLD page shows 2% buyer and 2% seller; in practice the buyer usually pays all 4%.</li>
+            <li><strong>Trustee office</strong>: AED 4,000 + VAT from AED 500,000, AED 2,000 + VAT below. Title deed AED 250 plus AED 20 in small DLD fees.</li>
+            <li><strong>Mortgage registration</strong>: 0.25% of the loan plus AED 270, and a mortgage trustee fee of AED 4,000 + VAT (ask if it is combined with the sale).</li>
+            <li><strong>Not fixed by law</strong>: agent commission (about 2% + VAT), bank processing fee (about 0.5% to 1% + VAT), valuation (about AED 2,500 to 3,500 + VAT).</li>
+            <li><strong>Paying off early</strong> later: at most 1% of what you still owe, capped at AED 10,000 (CBUAE fee table).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap prose" id="covers">
+      <h2>What this calculator does and does not cover</h2>
+      <p><strong>It covers</strong> the Central Bank limits for UAE home loans, a fixed-rate monthly instalment, and the usual buyer fees for a ready property in Dubai. Islamic home finance follows the same limits: enter the profit rate.</p>
+      <p><strong>It does not cover:</strong></p>
+      <ul>
+        <li>Fees in Abu Dhabi, Sharjah and the other emirates, which have their own land departments and rates. The loan limits still apply there.</li>
+        <li>Off-plan fees (Oqood registration and developer charges). Choosing off-plan only changes the 50% loan limit.</li>
+        <li>Variable rates linked to EIBOR after a fixed period, life and property insurance, service charges, DEWA deposits and moving costs.</li>
+        <li>Whether you will be approved. Banks also look at your employer, minimum salary, credit score and the valuation, and may lend less.</li>
+      </ul>
+    </section>
+
+    <section class="wrap prose" id="faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>How much down payment do I need in Dubai?</summary><p>For an expat buying a first home under AED 5 million, at least 20% of the price, plus about 6% to 8% in fees. Above AED 5 million it is 30%. For a second home or investment, 40% for expats.</p></details>
+      <details><summary>Can the bank lend me the fees?</summary><p>No. The loan is a share of the property value, so the DLD fee, agent and bank fees come from your own money on top of the down payment.</p></details>
+      <details><summary>What is the debt burden ratio?</summary><p>All your monthly loan payments, including the new home loan, as a share of your gross monthly income. In the UAE it may not be more than 50%.</p></details>
+      <details><summary>What is the maximum age for a UAE home loan?</summary><p>The Central Bank leaves it to each bank. Many want the loan repaid around retirement age, so a shorter term may be needed if you are older. Enter your age to see your age at the last payment.</p></details>
+      <details><summary>Why is my bank&rsquo;s figure different?</summary><p>Banks may test your instalment at a higher rate, count 5% of your credit card limits, use only part of variable income, and round differently. Their Key Facts Statement is the one that counts.</p></details>
+      <details><summary>Do you store what I enter?</summary><p>No. The calculation happens on your device. Nothing is sent or saved. See the <a href="../privacy.html">privacy page</a>.</p></details>
+    </section>
+
+    <section class="wrap prose" id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://rulebook.centralbank.ae/node/2850" rel="noopener">CBUAE Rulebook: Regulations Regarding Mortgage Loans (Regulation 31/2013, Article 3)</a>.</li>
+        <li><a href="https://rulebook.centralbank.ae/node/4067" rel="noopener">CBUAE Rulebook: Notice 3986/2019, home loan early and partial settlement fee caps</a>.</li>
+        <li><a href="https://dubailand.gov.ae/en/eservices/request-for-sale-registration" rel="noopener">Dubai Land Department: Property sale registration fees</a>.</li>
+        <li><a href="https://dubailand.gov.ae/en/eservices/request-for-mortgage-registration/" rel="noopener">Dubai Land Department: Mortgage registration fees</a>.</li>
+        <li><a href="https://www.bayut.com/mybayut/cost-buying-property-dubai/" rel="noopener">Bayut: Total cost of buying property in Dubai</a> (typical agent, bank and valuation fees).</li>
+      </ul>
+      <p class="fine">Rules and fees checked on 20 December 2026.</p>
+    </section>
+
+    <section class="wrap prose tools-strip" aria-label="More free tools">
+      <h2>More free tools</h2>
+      <a class="tool-link" href="../uae-loan-emi-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="3" y="7" width="26" height="20" rx="5" fill="#1d2a44"/><path d="M8 22l5-6 4 3 7-8" fill="none" stroke="#f2a541" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11" r="2.4" fill="#e4572e"/></svg>
+        <div><strong>UAE loan EMI calculator</strong><span>Monthly instalment, total interest and what a flat rate really costs.</span></div>
+      </a>
+      <a class="tool-link" href="../uae-vat-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><path d="M6 3h20v26l-3.3-2.2L19.3 29 16 26.8 12.7 29l-3.4-2.2L6 29z" fill="#1d2a44"/><path d="M10 9h12M10 13h8" stroke="#fffdf8" stroke-width="2.2" stroke-linecap="round"/><circle cx="21.5" cy="20" r="6.5" fill="#f2a541"/><text x="21.5" y="23.2" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="8.5" fill="#1d2a44">5%</text></svg>
+        <div><strong>UAE VAT calculator</strong><span>Add 5% VAT to a price or take it out of a total, rounded to the fils.</span></div>
+      </a>
+      <a class="tool-link" href="../uae-gratuity-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="2" y="9" width="28" height="19" rx="5" fill="#1f7a6d"/><rect x="2" y="9" width="28" height="6" rx="3" fill="#1d2a44"/><circle cx="23" cy="21" r="3.2" fill="#f2a541"/><rect x="11" y="4" width="10" height="7" rx="2" fill="none" stroke="#1d2a44" stroke-width="2.4"/></svg>
+        <div><strong>UAE gratuity calculator</strong><span>Estimate your end-of-service benefit under the UAE Labour Law.</span></div>
+      </a>
+      <a class="tool-link" href="../uae-leave-salary-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="3" y="9" width="26" height="20" rx="5" fill="#1d2a44"/><rect x="11" y="4" width="10" height="7" rx="2" fill="none" stroke="#1d2a44" stroke-width="2.4"/><path d="M8 22c3-6 13-6 16 0z" fill="#f2a541"/><path d="M16 16v9" stroke="#fffdf8" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="14" r="2.4" fill="#e4572e"/></svg>
+        <div><strong>UAE leave salary calculator</strong><span>Your annual leave balance and what unused leave is worth when you leave.</span></div>
+      </a>
+      <a class="tool-link" href="../uae-overtime-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><circle cx="15" cy="17" r="12" fill="#1d2a44"/><path d="M15 9v8l5 3" fill="none" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="7" r="6" fill="#f2a541"/><path d="M25 4.2v5.6M22.2 7h5.6" stroke="#1d2a44" stroke-width="2" stroke-linecap="round"/></svg>
+        <div><strong>UAE overtime calculator</strong><span>Work out the minimum overtime, night, rest day and holiday pay.</span></div>
+      </a>
+      <a class="tool-link" href="../uae-working-days-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="3" y="6" width="26" height="23" rx="5" fill="#1d2a44"/><rect x="3" y="6" width="26" height="7" rx="3.5" fill="#1f7a6d"/><rect x="9" y="2" width="3" height="7" rx="1.5" fill="#f2a541"/><rect x="20" y="2" width="3" height="7" rx="1.5" fill="#f2a541"/><path d="M10 20.5l4 4 8-8" fill="none" stroke="#f2a541" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><strong>UAE working days calculator</strong><span>Count business days, skipping weekends and UAE public holidays.</span></div>
+      </a>
+      <a class="tool-link" href="../">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="3" y="6" width="26" height="23" rx="5" fill="#f2a541"/><rect x="3" y="6" width="26" height="8" rx="4" fill="#e4572e"/><rect x="9" y="2" width="3" height="8" rx="1.5" fill="#1d2a44"/><rect x="20" y="2" width="3" height="8" rx="1.5" fill="#1d2a44"/><circle cx="16" cy="21" r="4" fill="#1d2a44"/></svg>
+        <div><strong>Exact age calculator</strong><span>Your age in years, months and days, plus your Hijri age.</span></div>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A free calculator, not financial advice. Complaints about UAE banks go to the bank first, then to <a href="https://sanadak.gov.ae/en/make-a-complaint/" rel="noopener">Sanadak</a>, the UAE financial ombudsman.</p>
+      <p><a href="../">Age calculator</a> &middot; <a href="../uae-gratuity-calculator/">Gratuity calculator</a> &middot; <a href="../uae-working-days-calculator/">Working days calculator</a> &middot; <a href="../uae-vat-calculator/">VAT calculator</a> &middot; <a href="../uae-overtime-calculator/">Overtime calculator</a> &middot; <a href="../uae-leave-salary-calculator/">Leave salary calculator</a> &middot; <a href="../uae-loan-emi-calculator/">Loan EMI calculator</a> &middot; <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="../uae-overtime-calculator/overtime.js"></script>
+  <script src="mortgage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
