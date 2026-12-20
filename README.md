@@ -38,3 +38,4 @@ AED 0 / USD 0 so far. See `../TOTAL-BUDGET.md`.
 - Age calculator (Week 1): `site/index.html`
 - UAE end-of-service gratuity calculator (Week 2): `site/uae-gratuity-calculator/`. Logic in `gratuity.js`, rules from UAE Federal Decree-Law No. 33 of 2021, Articles 51-52. Tests: `tests/gratuity.test.js`, `tests/gratuity.ui.check.js`.
 
+- UAE working days calculator (Week 3): `site/uae-working-days-calculator/`. Logic and the 2026-2027 holiday list in `workdays.js` (confirmed vs expected dates, private sector vs federal government). Tests: `tests/workdays.test.js`, `tests/workdays.ui.check.js`. **Update the `HOLIDAYS` list and the table in `index.html` whenever MOHRE/FAHR announce dates** (the unit test fails if the two disagree).

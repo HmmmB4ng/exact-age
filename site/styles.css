@@ -174,3 +174,36 @@ input[type="text"]:focus { border-color: var(--ink); outline: none; box-shadow: 
 .tool-link:hover { border-color: var(--ink); }
 .tool-link strong { display: block; }
 .tool-link span { color: var(--ink-soft); font-size: .92rem; }
+
+/* ---- Additions for the working days calculator (Week 3) ---- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; padding: .25rem; margin: 0 0 1.1rem; border: 0; background: var(--sand); border-radius: 999px; }
+.seg label { margin: 0; display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 999px; cursor: pointer; font-weight: 700; color: var(--ink-soft); }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label:has(input:checked) { background: var(--ink); color: #fff; }
+.seg label:has(input:focus-visible) { outline: 3px solid var(--coral); outline-offset: 2px; }
+select {
+  width: 100%; min-height: 52px; padding: .7rem .9rem;
+  font: 600 1rem var(--sans); color: var(--ink);
+  background: #fff; border: 2px solid var(--line); border-radius: 12px;
+}
+select:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 4px rgba(242, 165, 65, .35); }
+.days { border: 0; padding: 0; margin: 0 0 .5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; }
+@media (min-width: 420px) { .days { grid-template-columns: repeat(7, 1fr); } }
+.days legend { font-weight: 700; margin-bottom: .4rem; padding: 0; }
+.days label { margin: 0; display: flex; flex-direction: column; align-items: center; gap: .2rem; min-height: 56px; justify-content: center; border: 2px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; font-size: .9rem; }
+.days label:has(input:checked) { border-color: var(--coral); background: #fff1ec; }
+.days input, .check input { width: 20px; height: 20px; accent-color: var(--coral); margin: 0; }
+.check { display: flex; align-items: center; gap: .6rem; font-weight: 600; min-height: 44px; margin: .25rem 0 0; }
+.check:has(input:disabled) { opacity: .55; }
+#r-big { font-size: clamp(2rem, 9vw, 3.2rem); }
+.tag { display: inline-block; padding: .05rem .5rem; border-radius: 999px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.tag.ok { background: #e3f2ee; color: #145a50; }
+.tag.exp { background: #fff1dc; color: #7a4a00; }
+.table-scroll { overflow-x: auto; max-width: 46rem; }
+.holiday-list small { color: var(--ink-soft); }
+.holiday-list td:first-child { width: 38%; }
+.holiday-list td:nth-child(2) { color: var(--ink); overflow-wrap: normal; }
+.more summary #week-summary { margin-left: .3rem; }
+.tools-strip .tool-link + .tool-link { margin-top: .6rem; }
+.hero-cal { width: 300px; height: auto; background: none; box-shadow: none; }
