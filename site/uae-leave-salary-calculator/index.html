@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>UAE Leave Salary Calculator 2026: Annual Leave Balance and Payout</title>
+  <meta name="description" content="Free UAE annual leave and leave salary calculator. See how many days of annual leave you have earned under the UAE Labour Law and what unused leave is worth on your basic salary when you leave your job. Every step shown. No sign-up.">
+  <meta name="theme-color" content="#1d2a44">
+  <link rel="canonical" href="https://cjbarnes29.github.io/exact-age/uae-leave-salary-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UAE Leave Salary Calculator: your unused leave in AED">
+  <meta property="og:description" content="30 days a year, 2 days a month in your first year, paid on basic salary when you leave. Free, no sign-up.">
+  <meta property="og:url" content="https://cjbarnes29.github.io/exact-age/uae-leave-salary-calculator/">
+  <meta property="og:image" content="https://cjbarnes29.github.io/exact-age/uae-leave-salary-calculator/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#calc">Skip to calculator</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="UAE Leave Salary Calculator home">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28"><rect x="3" y="9" width="26" height="20" rx="5" fill="#1d2a44"/><rect x="11" y="4" width="10" height="7" rx="2" fill="none" stroke="#1d2a44" stroke-width="2.4"/><path d="M8 22c3-6 13-6 16 0z" fill="#f2a541"/><path d="M16 16v9" stroke="#fffdf8" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="14" r="2.4" fill="#e4572e"/></svg>
+        <span>Leave salary</span>
+      </a>
+      <nav aria-label="Site">
+        <a href="#rules">Rules</a>
+        <a href="../">More tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap hero-split">
+      <div>
+        <p class="kicker">UAE Labour Law &middot; rules checked 20 Dec 2026</p>
+        <h1>What is your <em>unused leave</em> worth?</h1>
+        <p class="lede">Enter your dates, basic salary and the leave you have taken. See the annual leave you have earned under the UAE Labour Law, your unused balance, and what it should be paid at when you leave.</p>
+      </div>
+      <svg class="hero-art hero-cal" viewBox="0 0 300 260" width="300" height="260" aria-hidden="true">
+        <rect x="0" y="0" width="300" height="260" rx="22" fill="#efe7d8"/>
+        <rect x="34" y="44" width="170" height="176" rx="18" fill="#fffdf8" stroke="#e4dccd" stroke-width="3"/>
+        <rect x="34" y="44" width="170" height="40" rx="18" fill="#1d2a44"/>
+        <rect x="34" y="66" width="170" height="18" fill="#1d2a44"/>
+        <rect x="66" y="30" width="10" height="28" rx="5" fill="#f2a541"/>
+        <rect x="162" y="30" width="10" height="28" rx="5" fill="#f2a541"/>
+        <g fill="#e4dccd">
+          <rect x="52" y="100" width="22" height="18" rx="4"/><rect x="82" y="100" width="22" height="18" rx="4"/><rect x="112" y="100" width="22" height="18" rx="4"/><rect x="142" y="100" width="22" height="18" rx="4"/><rect x="172" y="100" width="22" height="18" rx="4"/>
+          <rect x="52" y="128" width="22" height="18" rx="4"/><rect x="172" y="128" width="22" height="18" rx="4"/>
+          <rect x="52" y="156" width="22" height="18" rx="4"/><rect x="82" y="156" width="22" height="18" rx="4"/><rect x="112" y="156" width="22" height="18" rx="4"/><rect x="142" y="156" width="22" height="18" rx="4"/><rect x="172" y="156" width="22" height="18" rx="4"/>
+          <rect x="52" y="184" width="22" height="18" rx="4"/><rect x="82" y="184" width="22" height="18" rx="4"/>
+        </g>
+        <rect x="82" y="128" width="82" height="18" rx="4" fill="#1f7a6d"/>
+        <circle cx="246" cy="64" r="26" fill="#f2a541"/>
+        <path d="M212 214c10-38 70-38 80 0z" fill="#e4572e"/>
+        <path d="M252 184v56" stroke="#1d2a44" stroke-width="5" stroke-linecap="round"/>
+        <g font-family="Georgia, serif" font-weight="700">
+          <rect x="212" y="106" width="80" height="36" rx="18" fill="#1d2a44"/>
+          <text x="252" y="130" text-anchor="middle" font-size="17" fill="#fff">30 days</text>
+        </g>
+      </svg>
+    </section>
+
+    <section class="wrap calc-grid" id="calc" aria-label="Leave salary calculator">
+      <form id="l-form" class="card form-card" novalidate>
+        <div class="field">
+          <label for="start">First day of work</label>
+          <input id="start" name="start" type="date" required aria-describedby="start-hint start-error">
+          <p id="start-hint" class="hint">The start date on your labour contract.</p>
+          <p id="start-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="last">Last working day, or today</label>
+          <input id="last" name="last" type="date" required aria-describedby="last-hint last-error">
+          <p id="last-hint" class="hint">Use your last day if you are leaving, or today to see your balance now.</p>
+          <p id="last-error" class="error" role="alert" hidden></p>
+          <button type="button" class="btn ghost small" id="use-today">Use today&rsquo;s date</button>
+        </div>
+
+        <div class="field">
+          <label for="basic">Monthly basic salary (AED)</label>
+          <div class="money">
+            <span aria-hidden="true">AED</span>
+            <input id="basic" name="basic" type="text" inputmode="decimal" autocomplete="off" required placeholder="e.g. 6,000" aria-describedby="basic-hint basic-error">
+          </div>
+          <p id="basic-hint" class="hint">Basic only, as written in your contract. Unused leave is paid on the basic wage, without housing or transport allowances.</p>
+          <p id="basic-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="taken">Annual leave days already taken <span class="opt">(whole job)</span></label>
+          <input id="taken" name="taken" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="taken-hint taken-error">
+          <p id="taken-hint" class="hint">All paid annual leave since you started, in calendar days. Also count any days your employer already paid you cash for. Do not count sick leave or public holidays.</p>
+          <p id="taken-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary" id="go">Calculate</button>
+          <button type="reset" class="btn ghost">Clear</button>
+        </div>
+      </form>
+
+      <section id="result" class="card result-card" aria-live="polite" aria-atomic="true">
+        <div id="empty" class="empty">
+          <svg aria-hidden="true" viewBox="0 0 64 64" width="56" height="56"><circle cx="32" cy="32" r="28" fill="none" stroke="#c9bda8" stroke-width="3" stroke-dasharray="6 6"/><path d="M18 40c5-11 23-11 28 0z" fill="#f2a541"/><path d="M32 30v16" stroke="#1d2a44" stroke-width="3.5" stroke-linecap="round"/></svg>
+          <p><strong>Your result will appear here.</strong><br>Enter both dates and your basic salary. The result updates as you type.</p>
+        </div>
+
+        <div id="filled" hidden>
+          <p class="result-label">Estimated pay for unused leave</p>
+          <p class="total"><span class="cur">AED</span> <span id="r-total">0.00</span></p>
+          <p class="status ok" id="r-status"></p>
+
+          <dl class="stats">
+            <div><dt>Unused leave</dt><dd id="r-balance"></dd></div>
+            <div><dt>Service</dt><dd id="r-service"></dd></div>
+          </dl>
+
+          <table class="breakdown" id="r-table">
+            <caption>How it adds up</caption>
+            <thead><tr><th scope="col">Step</th><th scope="col">Sum</th><th scope="col">Result</th></tr></thead>
+            <tbody id="r-rows"></tbody>
+          </table>
+          <p class="status warn" id="r-warn" hidden></p>
+          <div class="actions result-actions">
+            <button type="button" class="btn ghost" id="copy">Copy breakdown</button>
+            <span id="copy-msg" class="copy-msg" role="status"></span>
+          </div>
+          <p class="fine">An estimate, not legal advice. Your contract or company rules may give more. The daily wage uses basic &divide; 30, the usual method; the law does not spell out the divisor. Leaving your job? Also check your <a href="../uae-gratuity-calculator/">end-of-service gratuity</a>.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="wrap prose" id="how">
+      <h2>How the UAE leave salary is calculated</h2>
+      <ol>
+        <li><strong>Leave earned.</strong> After one year: 30 calendar days for each year, and a share of 30 days for a part year (2.5 days a month). Between 6 months and 1 year: 2 days for each month. 3 years and 6 months = 90 + 15 = <strong>105 days</strong>.</li>
+        <li><strong>Unused balance.</strong> Take away the leave you have already used. 105 &minus; 75 days taken = <strong>30 days</strong>.</li>
+        <li><strong>Daily basic wage.</strong> Monthly basic &divide; 30. AED 6,000 &divide; 30 = <strong>AED 200</strong>.</li>
+        <li><strong>Payout.</strong> Unused days &times; daily basic wage. 30 &times; 200 = <strong>AED 6,000</strong>. This is paid with your final settlement, separately from your gratuity.</li>
+      </ol>
+      <p>Part-month days after the first year count as 30 &times; days &divide; 365, the same way the <a href="../uae-gratuity-calculator/">gratuity calculator</a> counts a part year. The payout is rounded to the nearest fils.</p>
+    </section>
+
+    <section class="wrap prose" id="rules">
+      <h2>The rules in the UAE Labour Law</h2>
+      <div class="two-col">
+        <div class="box ok">
+          <h3>What you are owed</h3>
+          <ul>
+            <li><strong>30 days</strong> of paid annual leave for each year of service, at least (Article 29(1)(a)).</li>
+            <li><strong>2 days a month</strong> if your service is more than 6 months but less than a year (Article 29(1)(b)).</li>
+            <li><strong>Full pay while on leave.</strong> The law gives annual leave &ldquo;with full wage&rdquo; (Article 29(1)), so your normal salary continues while you are away.</li>
+            <li><strong>Unused leave paid when you leave,</strong> including a share for the last part year, on your <strong>basic</strong> wage (Article 29(9); Executive Regulations, Article 19(2)).</li>
+          </ul>
+        </div>
+        <div class="box no">
+          <h3>The limits</h3>
+          <ul>
+            <li>Your employer sets the leave dates with you and must tell you at least a month ahead (Article 29(4)).</li>
+            <li>Carrying leave into the next year needs your employer&rsquo;s approval (Article 29(5)), and at most <strong>half</strong> a year&rsquo;s leave can be carried forward (Executive Regulations, Article 19(1)).</li>
+            <li>Instead of carrying it, you can agree with your employer to be paid cash for it, at the wage you earn at the time (Executive Regulations, Article 19(1)).</li>
+            <li>Your employer cannot stop you from using leave you have built up for more than 2 years, unless you chose to carry it or take cash (Article 29(8)).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap prose" id="covers">
+      <h2>What this calculator does and does not cover</h2>
+      <p><strong>It covers</strong> full-time employees in the UAE private sector under Federal Decree-Law No. 33 of 2021 who are paid a monthly salary, on the mainland and in most free zones. It gives the leave earned for your whole job, minus the days you say you took, and values the rest at your basic wage.</p>
+      <p><strong>It does not cover:</strong></p>
+      <ul>
+        <li>Part-time workers. Their leave follows the hours they actually work, with at least 5 working days a year (Executive Regulations, Article 18).</li>
+        <li>Unpaid leave and long absences, which may reduce the leave you earn. Enter only what your records support.</li>
+        <li>Leave taken in advance, or contracts and company rules that give more than 30 days.</li>
+        <li>Whether carried-forward leave above the 15-day limit is still payable. That depends on your records and your employer&rsquo;s approval; ask MOHRE.</li>
+        <li>Domestic workers (Federal Decree-Law No. 9 of 2022), government employees, and DIFC and ADGM employees, who have their own rules.</li>
+      </ul>
+      <p>If unused leave was not paid in your final settlement, raise it with your employer first, then with the Ministry of Human Resources and Emiratisation (MOHRE) through its app, website or call centre 600 590000.</p>
+    </section>
+
+    <section class="wrap prose" id="faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>Is unused leave paid on basic or total salary?</summary><p>On basic salary, when your job ends. Article 29(9) of the law and Article 19(2) of the Executive Regulations both say the cash for leave due at the end of service is calculated on the basic wage. Your contract can be more generous.</p></details>
+      <details><summary>Is my pay during annual leave only the basic salary?</summary><p>No. Leave you actually take is paid &ldquo;with full wage&rdquo; under Article 29(1), so your usual salary continues. The basic-only rule is for cash paid instead of leave at the end of service.</p></details>
+      <details><summary>Do I get leave in my first 6 months?</summary><p>The law gives 2 days a month once service is more than 6 months. Before that, there is no fixed entitlement, although your employer may allow leave during probation (Article 29(3)). This calculator counts from 6 completed months.</p></details>
+      <details><summary>Can I lose leave I did not take?</summary><p>The rules allow at most half of a year&rsquo;s leave (15 days) to be carried into the next year, and only with your employer&rsquo;s approval. Leave due when your job ends must be paid. If you have a large balance, get your employer&rsquo;s approval for carrying it in writing.</p></details>
+      <details><summary>Is the leave salary the same as gratuity?</summary><p>No. They are two separate items in your final settlement. Gratuity rewards your years of service; leave salary pays for annual leave you did not take. Use the <a href="../uae-gratuity-calculator/">gratuity calculator</a> for the other half.</p></details>
+      <details><summary>Did the 2026 changes to the Labour Law affect annual leave?</summary><p>Not as far as we can see. MOHRE&rsquo;s announcement of the 17 December 2026 amendment covers fictitious companies, maternity leave, absence from work and forced labour, and does not mention annual leave. We will recheck when the full text is published.</p></details>
+      <details><summary>Do you store what I enter?</summary><p>No. The calculation happens on your device. Nothing is sent or saved. See the <a href="../privacy.html">privacy page</a>.</p></details>
+    </section>
+
+    <section class="wrap prose" id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.mohre.gov.ae/assets/download/3bde4984/Federal%20Decree-Law%20No.%2033%20of%202021%20Regarding%20the%20Regulation%20of%20Employment%20Relationship%20and%20its%20amendments_638990571068264034.pdf.aspx" rel="noopener">Federal Decree-Law No. 33 of 2021 and its amendments</a> (MOHRE, English translation): Article 1 (wage and basic wage), Article 29 (annual leave).</li>
+        <li><a href="https://government.ae/-/media/Information-and-services/Jobs/Cabinet-Resolution-Executive-Regulations-DecreeLaw-No-33-5.pdf" rel="noopener">Cabinet Resolution No. 1 of 2022, Executive Regulations</a>: Article 18 (part-time leave), Article 19 (carry forward and cash allowance).</li>
+        <li><a href="https://u.ae/en/information-and-services/jobs/employment-in-the-private-sector/types-of-leaves-and-entitlements-in-the-private-sector/annual-leave" rel="noopener">UAE Government portal: Annual leave</a> (payment on basic salary at termination).</li>
+        <li><a href="https://www.mohre.gov.ae/en/media-center/news/17/12/2026/uae-government-issues-federal-decree-law-amending-certain-provisions-of-federal-decree-law" rel="noopener">MOHRE: Labour Law amendment, 17 December 2026</a>.</li>
+      </ul>
+      <p class="fine">Rules checked on 20 December 2026.</p>
+    </section>
+
+    <section class="wrap prose tools-strip" aria-label="More free tools">
+      <h2>More free tools</h2>
+      <a class="tool-link" href="../uae-gratuity-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="2" y="9" width="28" height="19" rx="5" fill="#1f7a6d"/><rect x="2" y="9" width="28" height="6" rx="3" fill="#1d2a44"/><circle cx="23" cy="21" r="3.2" fill="#f2a541"/><rect x="11" y="4" width="10" height="7" rx="2" fill="none" stroke="#1d2a44" stroke-width="2.4"/></svg>
+        <div><strong>UAE gratuity calculator</strong><span>Estimate your end-of-service benefit under the UAE Labour Law.</span></div>
+      </a>
+      <a class="tool-link" href="../uae-overtime-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><circle cx="15" cy="17" r="12" fill="#1d2a44"/><path d="M15 9v8l5 3" fill="none" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="7" r="6" fill="#f2a541"/><path d="M25 4.2v5.6M22.2 7h5.6" stroke="#1d2a44" stroke-width="2" stroke-linecap="round"/></svg>
+        <div><strong>UAE overtime calculator</strong><span>Work out the minimum overtime, night, rest day and holiday pay.</span></div>
+      </a>
+      <a class="tool-link" href="../uae-working-days-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="3" y="6" width="26" height="23" rx="5" fill="#1d2a44"/><rect x="3" y="6" width="26" height="7" rx="3.5" fill="#1f7a6d"/><rect x="9" y="2" width="3" height="7" rx="1.5" fill="#f2a541"/><rect x="20" y="2" width="3" height="7" rx="1.5" fill="#f2a541"/><path d="M10 20.5l4 4 8-8" fill="none" stroke="#f2a541" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><strong>UAE working days calculator</strong><span>Count business days, skipping weekends and UAE public holidays.</span></div>
+      </a>
+      <a class="tool-link" href="../uae-vat-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><path d="M6 3h20v26l-3.3-2.2L19.3 29 16 26.8 12.7 29l-3.4-2.2L6 29z" fill="#1d2a44"/><path d="M10 9h12M10 13h8" stroke="#fffdf8" stroke-width="2.2" stroke-linecap="round"/><circle cx="21.5" cy="20" r="6.5" fill="#f2a541"/><text x="21.5" y="23.2" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="8.5" fill="#1d2a44">5%</text></svg>
+        <div><strong>UAE VAT calculator</strong><span>Add 5% VAT to a price or take it out of a total, rounded to the fils.</span></div>
+      </a>
+      <a class="tool-link" href="../">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="3" y="6" width="26" height="23" rx="5" fill="#f2a541"/><rect x="3" y="6" width="26" height="8" rx="4" fill="#e4572e"/><rect x="9" y="2" width="3" height="8" rx="1.5" fill="#1d2a44"/><rect x="20" y="2" width="3" height="8" rx="1.5" fill="#1d2a44"/><circle cx="16" cy="21" r="4" fill="#1d2a44"/></svg>
+        <div><strong>Exact age calculator</strong><span>Your age in years, months and days, plus your Hijri age.</span></div>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A free calculator, not legal advice. Labour disputes in the UAE mainland are handled by MOHRE.</p>
+      <p><a href="../">Age calculator</a> &middot; <a href="../uae-gratuity-calculator/">Gratuity calculator</a> &middot; <a href="../uae-working-days-calculator/">Working days calculator</a> &middot; <a href="../uae-vat-calculator/">VAT calculator</a> &middot; <a href="../uae-overtime-calculator/">Overtime calculator</a> &middot; <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="../uae-gratuity-calculator/gratuity.js"></script>
+  <script src="../uae-overtime-calculator/overtime.js"></script>
+  <script src="leave.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

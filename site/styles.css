@@ -215,3 +215,4 @@ select:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 4px rg
 
 /* Overtime calculator */
 #days-more label[for="holiday-days"] { margin-top: 1.1rem; }
+.btn.small { min-height: 44px; padding: .45rem 1rem; font-size: .9rem; margin-top: .5rem; }
