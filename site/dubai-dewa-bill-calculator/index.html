@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>DEWA Bill Calculator 2026: Estimate Your Dubai Electricity and Water Bill</title>
+  <meta name="description" content="Free DEWA bill estimator for Dubai homes. Enter your kWh, water in m³ and rent to see every line: slab tariff, fuel surcharge, meter charges, 5% VAT, sewerage and the 5% housing fee. No sign-up.">
+  <meta name="theme-color" content="#1d2a44">
+  <link rel="canonical" href="https://cjbarnes29.github.io/exact-age/dubai-dewa-bill-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DEWA bill calculator: what your Dubai electricity and water bill should be">
+  <meta property="og:description" content="Slab tariffs, fuel surcharge, VAT, sewerage and the 5% housing fee, line by line. Free, no sign-up.">
+  <meta property="og:url" content="https://cjbarnes29.github.io/exact-age/dubai-dewa-bill-calculator/">
+  <meta property="og:image" content="https://cjbarnes29.github.io/exact-age/dubai-dewa-bill-calculator/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#calc">Skip to calculator</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="DEWA bill calculator home">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="7" fill="#1d2a44"/><path d="M14 4L7 18h6l-2 10 9-15h-6l3-9z" fill="#f2a541"/><path d="M24.5 15c-2.6 3.4-3.9 5.6-3.9 7.3a3.9 3.9 0 0 0 7.8 0c0-1.7-1.3-3.9-3.9-7.3z" fill="#4fb3d9"/></svg>
+        <span>DEWA Bill</span>
+      </a>
+      <nav aria-label="Site">
+        <a href="#rates">Rates</a>
+        <a href="../">More tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap hero-split">
+      <div>
+        <p class="kicker">DEWA &amp; Dubai Municipality rates &middot; checked 20 Dec 2026</p>
+        <h1>What should your <em>DEWA bill</em> be?</h1>
+        <p class="lede">Enter the electricity and water you used and your yearly rent. See every line of a Dubai home bill: slab tariff, fuel surcharge, meter charges, VAT, sewerage and the 5% housing fee.</p>
+      </div>
+      <svg class="hero-art hero-cal" viewBox="0 0 300 260" width="300" height="260" aria-hidden="true">
+        <rect x="0" y="0" width="300" height="260" rx="22" fill="#efe7d8"/>
+        <rect x="36" y="34" width="150" height="196" rx="12" fill="#fffdf8" stroke="#e4dccd" stroke-width="3"/>
+        <rect x="36" y="34" width="150" height="34" rx="12" fill="#1d2a44"/>
+        <rect x="36" y="56" width="150" height="12" fill="#1d2a44"/>
+        <path d="M64 41l-8 15h6l-2 9 9-14h-6l3-10z" fill="#f2a541"/>
+        <g fill="#c9bda8"><rect x="54" y="86" width="70" height="8" rx="4"/><rect x="54" y="106" width="90" height="8" rx="4"/><rect x="54" y="126" width="60" height="8" rx="4"/><rect x="54" y="146" width="80" height="8" rx="4"/></g>
+        <g fill="#1d2a44"><rect x="140" y="86" width="30" height="8" rx="4"/><rect x="150" y="106" width="20" height="8" rx="4"/><rect x="140" y="126" width="30" height="8" rx="4"/><rect x="146" y="146" width="24" height="8" rx="4"/></g>
+        <rect x="54" y="176" width="116" height="3" fill="#e4dccd"/>
+        <rect x="54" y="192" width="50" height="14" rx="5" fill="#1f7a6d"/>
+        <rect x="120" y="190" width="50" height="18" rx="5" fill="#f2a541"/>
+        <rect x="200" y="132" width="22" height="98" rx="6" fill="#1f7a6d"/>
+        <rect x="230" y="104" width="22" height="126" rx="6" fill="#f2a541"/>
+        <rect x="260" y="70" width="22" height="160" rx="6" fill="#e4572e"/>
+        <text x="241" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#46536b">slabs</text>
+        <path d="M246 20c-7 9-10.5 15-10.5 19.5a10.5 10.5 0 0 0 21 0c0-4.5-3.5-10.5-10.5-19.5z" fill="#4fb3d9"/>
+      </svg>
+    </section>
+
+    <section class="wrap calc-grid" id="calc" aria-label="DEWA bill calculator">
+      <form id="dewa-form" class="card form-card" novalidate>
+        <div class="field">
+          <label for="kwh">Electricity used this month (kWh)</label>
+          <input id="kwh" name="kwh" type="text" inputmode="numeric" autocomplete="off" required placeholder="e.g. 1,200" aria-describedby="kwh-hint kwh-error">
+          <p id="kwh-hint" class="hint">On your bill or in the DEWA app, for one month of use. Summer months use far more because of air conditioning.</p>
+          <p id="kwh-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="water">Water used this month (m&sup3;)</label>
+          <input id="water" name="water" type="text" inputmode="decimal" autocomplete="off" required placeholder="e.g. 20" aria-describedby="water-hint water-error">
+          <p id="water-hint" class="hint">DEWA bills water in cubic metres since March 2025. 1 m&sup3; = 1,000 litres, about 220 gallons.</p>
+          <p id="water-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <fieldset class="seg small seg3" aria-describedby="housing-hint">
+          <legend class="sr-only">Housing fee</legend>
+          <label><input type="radio" name="housing" value="tenant" checked> I rent</label>
+          <label><input type="radio" name="housing" value="owner"> I own it</label>
+          <label><input type="radio" name="housing" value="none"> Exempt</label>
+        </fieldset>
+        <p id="housing-hint" class="hint type-hint">Tenants pay 5% of the yearly rent, in 12 monthly parts; owners living in their home pay too. Choose &ldquo;Exempt&rdquo; if your bill has no housing fee, for example a UAE national&rsquo;s home.</p>
+
+        <div class="field" id="rent-field">
+          <label for="rent" id="rent-label">Yearly rent on your Ejari (AED)</label>
+          <div class="money">
+            <span aria-hidden="true">AED</span>
+            <input id="rent" name="rent" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 80,000" aria-describedby="rent-hint rent-error">
+          </div>
+          <p id="rent-hint" class="hint">The annual rent in your tenancy contract.</p>
+          <p id="rent-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <details class="more" id="more">
+          <summary>Rates, meters and sewerage <span class="opt">(optional)</span></summary>
+          <fieldset class="seg small" aria-describedby="year-hint">
+            <legend class="sr-only">Bill year</legend>
+            <label><input type="radio" name="year" value="2026" checked> Bill in 2026</label>
+            <label><input type="radio" name="year" value="2027"> Bill in 2027</label>
+          </fieldset>
+          <p id="year-hint" class="hint type-hint">The sewerage fee rises from 2 to 2.8 fils a gallon in January 2027.</p>
+          <fieldset class="seg small" aria-describedby="sewer-hint">
+            <legend class="sr-only">Sewerage</legend>
+            <label><input type="radio" name="sewer" value="yes" checked> On the city sewer</label>
+            <label><input type="radio" name="sewer" value="no"> No sewerage fee</label>
+          </fieldset>
+          <p id="sewer-hint" class="hint type-hint">Most Dubai homes are. Choose &ldquo;No&rdquo; only if your bill has no sewerage line.</p>
+          <div class="field">
+            <label for="efuel">Electricity fuel surcharge (AED per kWh)</label>
+            <input id="efuel" name="efuel" type="text" inputmode="decimal" autocomplete="off" value="0.06" aria-describedby="efuel-hint efuel-error">
+            <p id="efuel-hint" class="hint">DEWA sets it each month; 0.06 is the latest rate on its tariff page.</p>
+            <p id="efuel-error" class="error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="wfuel">Water fuel surcharge (AED per m&sup3;)</label>
+            <input id="wfuel" name="wfuel" type="text" inputmode="decimal" autocomplete="off" value="1.10" aria-describedby="wfuel-hint wfuel-error">
+            <p id="wfuel-hint" class="hint">1.10 is the rate bill guides show; check the line on your own bill.</p>
+            <p id="wfuel-error" class="error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="emeter">Electricity meter</label>
+            <select id="emeter" name="emeter" aria-describedby="emeter-hint">
+              <option value="1" selected>Type 1: AED 5 a month (most homes)</option>
+              <option value="2">Type 2: AED 6 a month</option>
+              <option value="3">Type 3: AED 35 a month</option>
+            </select>
+            <p id="emeter-hint" class="hint">The meter service charge on your bill.</p>
+          </div>
+          <div class="field">
+            <label for="wmeter">Water meter</label>
+            <select id="wmeter" name="wmeter">
+              <option value="1" selected>Type 1: AED 5 a month (most homes)</option>
+              <option value="2">Type 2: AED 7 a month</option>
+            </select>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button type="submit" class="btn primary" id="go">Calculate</button>
+          <button type="reset" class="btn ghost">Clear</button>
+        </div>
+      </form>
+
+      <section id="result" class="card result-card" aria-live="polite" aria-atomic="true">
+        <div id="empty" class="empty">
+          <svg aria-hidden="true" viewBox="0 0 64 64" width="56" height="56"><circle cx="32" cy="32" r="28" fill="none" stroke="#c9bda8" stroke-width="3" stroke-dasharray="6 6"/><path d="M34 14L22 36h9l-3 15 14-23h-9l4-14z" fill="none" stroke="#f2a541" stroke-width="3.5" stroke-linejoin="round"/></svg>
+          <p><strong>Your estimate will appear here.</strong><br>Enter your kWh, water and rent. The result updates as you type.</p>
+        </div>
+
+        <div id="filled" hidden>
+          <p class="result-label">Estimated bill this month</p>
+          <p class="total"><span class="cur">AED</span> <span id="r-total">0.00</span></p>
+          <p class="status ok" id="r-status"></p>
+
+          <div class="split-bar" id="r-bar" aria-hidden="true">
+            <span class="sb-elec"></span><span class="sb-water"></span><span class="sb-sewer"></span><span class="sb-housing"></span>
+          </div>
+          <dl class="stats">
+            <div><dt><i class="dot sb-elec"></i>Electricity</dt><dd id="r-elec"></dd></div>
+            <div><dt><i class="dot sb-water"></i>Water</dt><dd id="r-water"></dd></div>
+            <div><dt><i class="dot sb-sewer"></i>Sewerage + VAT</dt><dd id="r-other"></dd></div>
+            <div><dt><i class="dot sb-housing"></i>Housing fee</dt><dd id="r-housing"></dd></div>
+          </dl>
+
+          <table class="breakdown hl-table">
+            <caption>Your bill, line by line</caption>
+            <thead><tr><th scope="col">Line</th><th scope="col">How</th><th scope="col">AED</th></tr></thead>
+            <tbody id="b-rows"></tbody>
+            <tfoot><tr><th scope="row">Total</th><td>Estimate</td><td id="b-total"></td></tr></tfoot>
+          </table>
+
+          <p class="status warn" id="r-warn" hidden></p>
+
+          <div class="actions result-actions">
+            <button type="button" class="btn ghost" id="copy">Copy summary</button>
+            <span id="copy-msg" class="copy-msg" role="status"></span>
+          </div>
+          <p class="fine">An estimate for a Dubai home on a non-national residential account. Your DEWA bill is the authority: DEWA can prorate slabs for longer or shorter billing periods and add other charges.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="wrap prose" id="how">
+      <h2>A worked example</h2>
+      <p>A tenant pays <strong>AED 60,000</strong> a year in rent and, in one summer month in 2026, uses <strong>2,400 kWh</strong> of electricity and <strong>30 m&sup3;</strong> of water.</p>
+      <ol>
+        <li><strong>Electricity:</strong> the first 2,000 kWh at 23 fils = AED 460, the next 400 kWh at 28 fils = AED 112. Total <strong>AED 572</strong>.</li>
+        <li><strong>Water:</strong> the first 27 m&sup3; at AED 7.70 = AED 207.90, the next 3 m&sup3; at AED 8.80 = AED 26.40. Total <strong>AED 234.30</strong>.</li>
+        <li><strong>Fuel surcharge:</strong> 2,400 &times; 0.06 = AED 144, and 30 &times; 1.10 = AED 33.</li>
+        <li><strong>Meters:</strong> AED 5 + AED 5. DEWA&rsquo;s part is now <strong>AED 993.30</strong>, and 5% VAT on it is <strong>AED 49.67</strong>.</li>
+        <li><strong>Sewerage:</strong> 30 m&sup3; &times; 219.97 gallons &times; 2 fils = <strong>AED 131.98</strong> (no VAT).</li>
+        <li><strong>Housing fee:</strong> 5% of 60,000 &divide; 12 = <strong>AED 250</strong> (no VAT).</li>
+      </ol>
+      <p>Total: <strong>AED 1,424.95</strong>. The housing fee and sewerage are a quarter of it, which is why a bill can look high even in a cool month.</p>
+    </section>
+
+    <section class="wrap prose" id="rates">
+      <h2>The rates this calculator uses</h2>
+      <div class="two-col">
+        <div class="box ok">
+          <h3>DEWA charges (5% VAT applies)</h3>
+          <ul>
+            <li><strong>Electricity</strong>, per kWh in the month: 0 to 2,000 at 23 fils; 2,001 to 4,000 at 28 fils; 4,001 to 6,000 at 32 fils; above 6,000 at 38 fils. Each rate applies only to the units inside its band.</li>
+            <li><strong>Water</strong>, per m&sup3;: up to 27 at AED 7.70; 27 to 54 at AED 8.80; above 54 at AED 10.12. The law sets these as 3.5, 4.0 and 4.6 fils per gallon up to 6,000 and 12,000 gallons.</li>
+            <li><strong>Fuel surcharge</strong>: set by DEWA each month. Electricity AED 0.06 per kWh (DEWA&rsquo;s page, June 2026 rate). Water AED 1.10 per m&sup3; (from bill guides).</li>
+            <li><strong>Meter service charge</strong>: electricity AED 5, 6 or 35 by meter type; water AED 5 or 7.</li>
+          </ul>
+        </div>
+        <div class="box no">
+          <h3>Dubai Municipality fees (no VAT)</h3>
+          <ul>
+            <li><strong>Housing fee</strong>: 5% of the yearly rent, split into 12 monthly parts on the DEWA bill. Owners who live in their home pay 5% of a rental value the municipality sets. UAE nationals are exempt.</li>
+            <li><strong>Sewerage</strong>: per gallon of water used. 1.5 fils in 2025, <strong>2 fils in 2026</strong>, 2.8 fils from 2027. About AED 4.40 per m&sup3; now, AED 6.16 from January.</li>
+            <li>DEWA collects both for Dubai Municipality. DEWA&rsquo;s VAT page says VAT does not apply to them.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap prose" id="covers">
+      <h2>What this calculator does and does not cover</h2>
+      <p><strong>It covers</strong> a normal monthly bill for a home in Dubai on a non-national residential DEWA account: electricity, water, fuel surcharges, meter charges, VAT, sewerage and the housing fee.</p>
+      <p><strong>It does not cover:</strong></p>
+      <ul>
+        <li><strong>UAE nationals&rsquo; homes</strong>, which have lower tariffs, no fuel surcharge and no housing fee.</li>
+        <li><strong>Commercial, industrial and government accounts.</strong></li>
+        <li><strong>District cooling</strong> (Empower, Emicool and others). Many towers bill air conditioning separately, so your total home cost can be higher.</li>
+        <li><strong>Other emirates.</strong> Abu Dhabi (TAQA/ADDC), Sharjah (SEWA) and the northern emirates have their own tariffs.</li>
+        <li>Billing periods longer or shorter than a month, late fees, deposits, reconnection and move-in fees, gas, irrigation fees and Shams Dubai solar credits.</li>
+      </ul>
+      <p>If your bill looks very different, compare each line with the table above. The most common reasons are a different fuel surcharge month, a bill covering more than 30 days, or a housing fee based on an old or estimated rent.</p>
+    </section>
+
+    <section class="wrap prose" id="faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>Why is there a housing fee on my DEWA bill?</summary><p>It is a Dubai Municipality fee of 5% of your yearly rent. DEWA only collects it. If the amount is based on the wrong rent, ask Dubai Municipality to correct it using your Ejari.</p></details>
+      <details><summary>How do slab tariffs work?</summary><p>Like tax bands. The first 2,000 kWh cost 23 fils each whatever you use; only the kWh above 2,000 cost 28 fils, and so on. Using 2,001 kWh does not make every unit more expensive.</p></details>
+      <details><summary>What is the fuel surcharge?</summary><p>An extra charge per kWh and per m&sup3; that DEWA sets each month to reflect fuel costs. It is added on top of the slab tariff and carries VAT.</p></details>
+      <details><summary>Does VAT apply to the whole bill?</summary><p>No. VAT of 5% applies to DEWA&rsquo;s own charges. The housing and sewerage fees are collected for Dubai Municipality and carry no VAT.</p></details>
+      <details><summary>Why is my water in m&sup3; and not gallons?</summary><p>DEWA switched to cubic metres from the March 2025 billing cycle. One cubic metre is 1,000 litres, or 219.97 imperial gallons.</p></details>
+      <details><summary>Do you store what I enter?</summary><p>No. The calculation happens on your device. Nothing is sent or saved. See the <a href="../privacy.html">privacy page</a>.</p></details>
+    </section>
+
+    <section class="wrap prose" id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.dewa.gov.ae/en/consumer/billing/slab-tariff" rel="noopener">DEWA: Slab tariff</a> (electricity slabs, meter charges, electricity fuel surcharge, 5% VAT).</li>
+        <li><a href="https://www.dewa.gov.ae/-/media/Files/About-DEWA/Legislations/English/Executive-Resolution-No-16-of-2011-Approving-The-Electricity--Water-Tariff--in-the-Emirate-of-Dubai.ashx" rel="noopener">Executive Council Resolution No. 16 of 2011</a> (electricity and water tariff, fuel surcharge rule).</li>
+        <li><a href="https://www.dewa.gov.ae/en/about-us/media-publications/latest-news/2025/02/dewa-adopts-cubic-metre-as-the-unit" rel="noopener">DEWA: Water billed in cubic metres from March 2025</a> and <a href="https://www.dewa.gov.ae/en/consumer/useful-tools/consumer-faqs" rel="noopener">Consumer FAQ</a> (1 m&sup3; = 219.9692 gallons).</li>
+        <li><a href="https://www.dewa.gov.ae/en/consumer/billing/value-added-tax-or-vat" rel="noopener">DEWA: VAT</a> (no VAT on housing, sewerage and irrigation fees).</li>
+        <li><a href="https://u.ae/en/information-and-services/moving-to-the-uae/leasing-a-property-in-the-uae" rel="noopener">u.ae: Leasing a property</a> (housing fee of 5% of the yearly rent on the utility bill).</li>
+        <li><a href="https://www.khaleejtimes.com/uae/dubai-to-increase-sewage-fees-for-the-first-time-in-10-years" rel="noopener">Khaleej Times: Dubai sewerage fees for 2025 to 2027</a> (Dubai Municipality announcement, November 2024).</li>
+        <li><a href="https://uaecalculators.ae/dewa-bill-charges-explained/" rel="noopener">UAE Calculators: DEWA bill charges explained</a> (water m&sup3; slabs, water fuel surcharge and meter charge; not an official source).</li>
+      </ul>
+      <p class="fine">Rates checked on 20 December 2026. DEWA changes the fuel surcharge often: if your bill shows a different rate, type it in under &ldquo;Rates, meters and sewerage&rdquo;.</p>
+    </section>
+
+    <section class="wrap prose tools-strip" aria-label="More free tools">
+      <h2>More free tools</h2>
+      <a class="tool-link" href="../uae-vat-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><path d="M6 3h20v26l-3.3-2.2L19.3 29 16 26.8 12.7 29l-3.4-2.2L6 29z" fill="#1d2a44"/><path d="M10 9h12M10 13h8" stroke="#fffdf8" stroke-width="2.2" stroke-linecap="round"/><circle cx="21.5" cy="20" r="6.5" fill="#f2a541"/><text x="21.5" y="23.2" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="8.5" fill="#1d2a44">5%</text></svg>
+        <div><strong>UAE VAT calculator</strong><span>Add 5% VAT to a price or take it out of a total, rounded to the fils.</span></div>
+      </a>
+      <a class="tool-link" href="../uae-home-loan-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><path d="M4 15L16 4l12 11v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#1d2a44"/><rect x="13" y="19" width="6" height="10" rx="1.5" fill="#f2a541"/><circle cx="25" cy="8" r="2.6" fill="#e4572e"/></svg>
+        <div><strong>UAE home loan calculator</strong><span>How much you can borrow, the monthly instalment and the cash you need upfront.</span></div>
+      </a>
+      <a class="tool-link" href="../uae-loan-emi-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="3" y="7" width="26" height="20" rx="5" fill="#1d2a44"/><path d="M8 22l5-6 4 3 7-8" fill="none" stroke="#f2a541" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11" r="2.4" fill="#e4572e"/></svg>
+        <div><strong>UAE loan EMI calculator</strong><span>Monthly instalment, total interest and what a flat rate really costs.</span></div>
+      </a>
+      <a class="tool-link" href="../uae-working-days-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="3" y="6" width="26" height="23" rx="5" fill="#1d2a44"/><rect x="3" y="6" width="26" height="7" rx="3.5" fill="#1f7a6d"/><rect x="9" y="2" width="3" height="7" rx="1.5" fill="#f2a541"/><rect x="20" y="2" width="3" height="7" rx="1.5" fill="#f2a541"/><path d="M10 20.5l4 4 8-8" fill="none" stroke="#f2a541" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><strong>UAE working days calculator</strong><span>Count business days, skipping weekends and UAE public holidays.</span></div>
+      </a>
+      <a class="tool-link" href="../">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="3" y="6" width="26" height="23" rx="5" fill="#f2a541"/><rect x="3" y="6" width="26" height="8" rx="4" fill="#e4572e"/><rect x="9" y="2" width="3" height="8" rx="1.5" fill="#1d2a44"/><rect x="20" y="2" width="3" height="8" rx="1.5" fill="#1d2a44"/><circle cx="16" cy="21" r="4" fill="#1d2a44"/></svg>
+        <div><strong>Exact age calculator</strong><span>Your age in years, months and days, plus your Hijri age.</span></div>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A free estimate, not an official DEWA tool. For billing questions or disputes, contact <a href="https://www.dewa.gov.ae/en/consumer" rel="noopener">DEWA</a>.</p>
+      <p><a href="../">Age calculator</a> &middot; <a href="../uae-gratuity-calculator/">Gratuity calculator</a> &middot; <a href="../uae-working-days-calculator/">Working days calculator</a> &middot; <a href="../uae-vat-calculator/">VAT calculator</a> &middot; <a href="../uae-overtime-calculator/">Overtime calculator</a> &middot; <a href="../uae-leave-salary-calculator/">Leave salary calculator</a> &middot; <a href="../uae-loan-emi-calculator/">Loan EMI calculator</a> &middot; <a href="../uae-home-loan-calculator/">Home loan calculator</a> &middot; <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="../uae-overtime-calculator/overtime.js"></script>
+  <script src="../uae-home-loan-calculator/mortgage.js"></script>
+  <script src="dewa.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

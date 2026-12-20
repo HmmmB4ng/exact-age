@@ -4,8 +4,8 @@
   "private": true,
   "description": "Static age calculator: exact age, next birthday countdown, Hijri age. No dependencies.",
   "scripts": {
-    "test": "node --test tests/age.test.js tests/gratuity.test.js tests/workdays.test.js tests/vat.test.js tests/overtime.test.js tests/leave.test.js tests/loan.test.js tests/mortgage.test.js",
-    "test:ui": "node tests/ui.check.js && node tests/gratuity.ui.check.js && node tests/workdays.ui.check.js && node tests/vat.ui.check.js && node tests/overtime.ui.check.js && node tests/leave.ui.check.js && node tests/loan.ui.check.js && node tests/mortgage.ui.check.js"
+    "test": "node --test tests/age.test.js tests/gratuity.test.js tests/workdays.test.js tests/vat.test.js tests/overtime.test.js tests/leave.test.js tests/loan.test.js tests/mortgage.test.js tests/dewa.test.js",
+    "test:ui": "node tests/ui.check.js && node tests/gratuity.ui.check.js && node tests/workdays.ui.check.js && node tests/vat.ui.check.js && node tests/overtime.ui.check.js && node tests/leave.ui.check.js && node tests/loan.ui.check.js && node tests/mortgage.ui.check.js && node tests/dewa.ui.check.js"
   },
   "license": "MIT"
 }

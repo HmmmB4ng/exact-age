@@ -233,3 +233,13 @@ select:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 4px rg
 .limits { margin-top: 1rem; }
 .limits tr.binding th, .limits tr.binding td { color: var(--ink); font-weight: 700; }
 @media (max-width: 599px) { .hl-table tr > :nth-child(2) { display: none; } }
+
+/* DEWA bill: share of each part of the bill */
+.split-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: #efe7d8; margin: 14px 0 4px; }
+.split-bar span { display: block; height: 100%; width: 0; }
+.sb-elec { background: #f2a541; }
+.sb-water { background: #4fb3d9; }
+.sb-sewer { background: #1f7a6d; }
+.sb-housing { background: #1d2a44; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.seg.seg3 { grid-template-columns: 1fr 1fr 1fr; }
