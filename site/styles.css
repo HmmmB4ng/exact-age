@@ -212,3 +212,6 @@ select:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 4px rg
 .result-actions { align-items: center; margin-top: 1rem; }
 .result-actions .btn { flex: 0 0 auto; }
 .copy-msg { font-size: .92rem; font-weight: 600; color: var(--teal); }
+
+/* Overtime calculator */
+#days-more label[for="holiday-days"] { margin-top: 1.1rem; }

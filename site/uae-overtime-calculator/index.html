@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>UAE Overtime Calculator 2026: Overtime, Night, Rest Day and Holiday Pay</title>
+  <meta name="description" content="Free UAE overtime pay calculator. Work out the minimum overtime pay under the UAE Labour Law: 25% extra, 50% for 10 pm to 4 am, and 150% of a day's basic pay for working a rest day or public holiday. Shows the hourly rate and each step. No sign-up.">
+  <meta name="theme-color" content="#1d2a44">
+  <link rel="canonical" href="https://cjbarnes29.github.io/exact-age/uae-overtime-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UAE Overtime Calculator: what the law says you are owed">
+  <meta property="og:description" content="25% extra, 50% at night, 150% for rest days and holidays. Based on your basic salary. Free, no sign-up.">
+  <meta property="og:url" content="https://cjbarnes29.github.io/exact-age/uae-overtime-calculator/">
+  <meta property="og:image" content="https://cjbarnes29.github.io/exact-age/uae-overtime-calculator/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#calc">Skip to calculator</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="UAE Overtime Calculator home">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28"><circle cx="15" cy="17" r="12" fill="#1d2a44"/><path d="M15 9v8l5 3" fill="none" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="7" r="6" fill="#f2a541"/><path d="M25 4.2v5.6M22.2 7h5.6" stroke="#1d2a44" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Overtime</span>
+      </a>
+      <nav aria-label="Site">
+        <a href="#rules">Rules</a>
+        <a href="../">More tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap hero-split">
+      <div>
+        <p class="kicker">UAE Labour Law &middot; rules checked 20 Dec 2026</p>
+        <h1>Work out your <em>overtime pay</em></h1>
+        <p class="lede">Enter your basic salary and the extra hours or days you worked. See the minimum the UAE Labour Law says you should be paid, with every step shown.</p>
+      </div>
+      <svg class="hero-art hero-cal" viewBox="0 0 300 260" width="300" height="260" aria-hidden="true">
+        <rect x="0" y="0" width="300" height="260" rx="22" fill="#efe7d8"/>
+        <circle cx="128" cy="132" r="92" fill="#fffdf8" stroke="#e4dccd" stroke-width="3"/>
+        <path d="M128 132 L128 40 A92 92 0 0 1 208 86 Z" fill="#f2a541" opacity=".55"/>
+        <path d="M128 132 L208 86 A92 92 0 0 1 220 132 Z" fill="#1d2a44" opacity=".85"/>
+        <g stroke="#1d2a44" stroke-width="4" stroke-linecap="round">
+          <path d="M128 48v12M128 204v12M44 132h12M200 132h12"/>
+        </g>
+        <path d="M128 132V78M128 132l38 22" fill="none" stroke="#1d2a44" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="128" cy="132" r="8" fill="#e4572e"/>
+        <path d="M246 40a20 20 0 1 0 14 34 16 16 0 1 1-14-34z" fill="#1d2a44"/>
+        <g font-family="Georgia, serif" font-weight="700">
+          <rect x="196" y="160" width="88" height="40" rx="20" fill="#1f7a6d"/>
+          <text x="240" y="187" text-anchor="middle" font-size="20" fill="#fff">+25%</text>
+          <rect x="196" y="208" width="88" height="40" rx="20" fill="#e4572e"/>
+          <text x="240" y="235" text-anchor="middle" font-size="20" fill="#fff">+50%</text>
+        </g>
+      </svg>
+    </section>
+
+    <section class="wrap calc-grid" id="calc" aria-label="Overtime calculator">
+      <form id="o-form" class="card form-card" novalidate>
+        <div class="field">
+          <label for="basic">Monthly basic salary (AED)</label>
+          <div class="money">
+            <span aria-hidden="true">AED</span>
+            <input id="basic" name="basic" type="text" inputmode="decimal" autocomplete="off" required placeholder="e.g. 4,800" aria-describedby="basic-hint basic-error">
+          </div>
+          <p id="basic-hint" class="hint">Basic only, as written in your contract. The law uses the basic wage, without housing or transport allowances.</p>
+          <p id="basic-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="day-hours">Overtime hours, normal rate <span class="opt">(+25%)</span></label>
+          <input id="day-hours" name="day-hours" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="day-hours-hint day-hours-error">
+          <p id="day-hours-hint" class="hint">Extra hours on working days, outside 10 pm to 4 am. Use decimals for part hours: 7.5 = 7 hours 30 minutes.</p>
+          <p id="day-hours-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="night-hours">Overtime hours between 10 pm and 4 am <span class="opt">(+50%)</span></label>
+          <input id="night-hours" name="night-hours" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="night-hours-hint night-hours-error">
+          <p id="night-hours-hint" class="hint">Only the extra hours that fall inside 10 pm to 4 am.</p>
+          <p id="night-hours-error" class="error" role="alert" hidden></p>
+          <label class="check"><input type="checkbox" id="shift" name="shift"> I work in shifts</label>
+          <p class="hint">The 50% night rate does not apply to shift workers, so their night overtime gets 25%.</p>
+        </div>
+
+        <details class="field more" id="days-more">
+          <summary>Rest days or public holidays worked <span class="opt">(optional)</span></summary>
+          <label for="rest-days">Rest days worked, paid in cash</label>
+          <input id="rest-days" name="rest-days" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="rest-days-hint rest-days-error">
+          <p id="rest-days-hint" class="hint">Your weekly day off. Leave it at 0 if you got another day off instead.</p>
+          <p id="rest-days-error" class="error" role="alert" hidden></p>
+          <label for="holiday-days">Public holidays worked, paid in cash</label>
+          <input id="holiday-days" name="holiday-days" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="holiday-days-hint holiday-days-error">
+          <p id="holiday-days-hint" class="hint">Official UAE public holidays. Leave it at 0 if you got another day off instead.</p>
+          <p id="holiday-days-error" class="error" role="alert" hidden></p>
+        </details>
+
+        <div class="actions">
+          <button type="submit" class="btn primary" id="go">Calculate</button>
+          <button type="reset" class="btn ghost">Clear</button>
+        </div>
+      </form>
+
+      <section id="result" class="card result-card" aria-live="polite" aria-atomic="true">
+        <div id="empty" class="empty">
+          <svg aria-hidden="true" viewBox="0 0 64 64" width="56" height="56"><circle cx="32" cy="32" r="28" fill="none" stroke="#c9bda8" stroke-width="3" stroke-dasharray="6 6"/><path d="M32 16v16l10 6" fill="none" stroke="#1d2a44" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p><strong>Your result will appear here.</strong><br>Enter your basic salary and your extra hours. The result updates as you type.</p>
+        </div>
+
+        <div id="filled" hidden>
+          <p class="result-label">Minimum overtime pay</p>
+          <p class="total"><span class="cur">AED</span> <span id="r-total">0.00</span></p>
+          <p class="status ok" id="r-status"></p>
+
+          <dl class="stats">
+            <div><dt>Hourly basic wage</dt><dd id="r-hourly"></dd></div>
+            <div><dt>Daily basic wage</dt><dd id="r-daily"></dd></div>
+          </dl>
+
+          <table class="breakdown" id="r-table">
+            <caption>How it adds up</caption>
+            <thead><tr><th scope="col">Type</th><th scope="col">Sum</th><th scope="col">AED</th></tr></thead>
+            <tbody id="r-rows"></tbody>
+            <tfoot><tr><th scope="row" colspan="2">Total</th><td id="r-sum"></td></tr></tfoot>
+          </table>
+          <p class="status warn" id="r-warn" hidden></p>
+          <div class="actions result-actions">
+            <button type="button" class="btn ghost" id="copy">Copy breakdown</button>
+            <span id="copy-msg" class="copy-msg" role="status"></span>
+          </div>
+          <p class="fine">An estimate of the legal minimum, not legal advice. Your contract may pay more. The hourly rate uses basic &divide; 30 &divide; 8, the usual method; the law does not spell out the divisor.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="wrap prose" id="how">
+      <h2>How UAE overtime pay is calculated</h2>
+      <ol>
+        <li><strong>Find your hourly basic wage.</strong> Monthly basic &divide; 30 = daily wage. Daily wage &divide; 8 = hourly wage. AED 4,800 &divide; 30 = AED 160 a day, &divide; 8 = AED 20 an hour.</li>
+        <li><strong>Normal overtime:</strong> hourly wage &times; 125%. 10 extra hours at AED 20 = 10 &times; 25 = <strong>AED 250</strong>.</li>
+        <li><strong>Overtime between 10 pm and 4 am:</strong> hourly wage &times; 150%. 4 night hours at AED 20 = 4 &times; 30 = <strong>AED 120</strong>. Shift workers get 125% instead.</li>
+        <li><strong>Rest day or public holiday worked:</strong> daily wage &times; 150%, unless you get another day off instead. 1 day at AED 160 = <strong>AED 240</strong>. This is on top of your normal monthly salary.</li>
+      </ol>
+      <p>Each line is rounded to the nearest fils. The law sets these as minimums (&ldquo;not less than&rdquo;), so an employer may pay more.</p>
+    </section>
+
+    <section class="wrap prose" id="rules">
+      <h2>The rules in the UAE Labour Law</h2>
+      <div class="two-col">
+        <div class="box ok">
+          <h3>What you are owed</h3>
+          <ul>
+            <li><strong>+25%</strong> for each overtime hour, on your basic wage (Article 19(2)).</li>
+            <li><strong>+50%</strong> for overtime between 10 pm and 4 am, except for shift workers (Article 19(3)).</li>
+            <li><strong>Rest day worked:</strong> another day off, or the day&rsquo;s wage plus at least 50% (Article 19(4)).</li>
+            <li><strong>Public holiday worked:</strong> another day off for each day, or the day&rsquo;s wage plus at least 50% (Article 28(2)).</li>
+          </ul>
+        </div>
+        <div class="box no">
+          <h3>The limits</h3>
+          <ul>
+            <li>Normal hours: at most 8 a day or 48 a week (Article 17(1)).</li>
+            <li>Overtime: at most 2 hours a day, unless the work is needed to prevent a serious loss (Article 19(1) and Executive Regulations, Article 15(3)).</li>
+            <li>Total hours: at most 144 every 3 weeks.</li>
+            <li>No one can be made to work more than 2 rest days in a row, except daily-paid workers (Article 19(5)).</li>
+            <li>In Ramadan, normal hours are 2 hours shorter, so overtime starts sooner (Executive Regulations, Article 15(2)).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap prose" id="covers">
+      <h2>Who this calculator is for</h2>
+      <p><strong>It covers</strong> full-time employees in the UAE private sector under Federal Decree-Law No. 33 of 2021 who are paid a monthly salary, on the mainland and in most free zones.</p>
+      <p><strong>It does not cover:</strong></p>
+      <ul>
+        <li>People the Executive Regulations exclude from the working-hours rules (Article 15(4)): board chairs and members, supervisors and managers who hold the employer&rsquo;s powers, ship crews and seafarers, technical work that runs in continuous shifts, and preparatory or finishing work outside normal hours.</li>
+        <li>Domestic workers, who have their own law (Federal Decree-Law No. 9 of 2022).</li>
+        <li>Federal and local government employees, who have their own HR laws.</li>
+        <li>DIFC and ADGM employees, who have separate employment laws.</li>
+        <li>Workers paid by the hour, day or piece, and part-time workers.</li>
+      </ul>
+      <p>If you think you are owed overtime and it was not paid, you can raise it with your employer first, then with the Ministry of Human Resources and Emiratisation (MOHRE) through its app, website or call centre 600 590000.</p>
+    </section>
+
+    <section class="wrap prose" id="faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>Is UAE overtime based on basic or total salary?</summary><p>Basic salary. Article 19 says overtime is the wage for normal hours &ldquo;calculated according to the basic wage&rdquo;, plus the extra 25% or 50%. Housing, transport and other allowances are not included unless your contract says so.</p></details>
+      <details><summary>Why divide by 30 and by 8?</summary><p>Common UAE payroll practice treats a month as 30 days, and the law sets 8 normal hours a day. The law itself does not spell out the divisor, so some employers use another method, often one that pays slightly more. If your contract states an hourly rate, use that.</p></details>
+      <details><summary>Do managers get overtime in the UAE?</summary><p>Usually not. The Executive Regulations exclude supervisors and managers who hold the employer&rsquo;s powers from the working-hours rules. A job title alone does not decide it; the actual role does.</p></details>
+      <details><summary>Can my employer give me a day off instead of paying for a rest day or holiday?</summary><p>Yes. The law lets the employer give a substitute day off instead of the extra pay. Count a day in this calculator only if it is being paid in cash.</p></details>
+      <details><summary>Did the 2026 changes to the Labour Law affect overtime?</summary><p>Not as far as we can see. MOHRE&rsquo;s announcement of the 17 December 2026 amendment covers fictitious companies, maternity leave, absence from work and forced labour, and does not mention overtime. We will recheck when the full text is published.</p></details>
+      <details><summary>Do you store what I enter?</summary><p>No. The calculation happens on your device. Nothing is sent or saved. See the <a href="../privacy.html">privacy page</a>.</p></details>
+    </section>
+
+    <section class="wrap prose" id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://u.ae/-/media/Mohre-2024/Federal-DecreeLaw-No-33-of-2021-Regarding-the-Regulation-of-Employment-Relationship-and-its-amendmen.pdf" rel="noopener">Federal Decree-Law No. 33 of 2021 Regulating Labour Relations, with amendments</a> (UAE Government, English translation): Article 17 (working hours), Article 19 (overtime and rest days), Article 20 (exemptions), Article 28 (public holidays).</li>
+        <li><a href="https://government.ae/-/media/Information-and-services/Jobs/Cabinet-Resolution-Executive-Regulations-DecreeLaw-No-33-5.pdf" rel="noopener">Cabinet Resolution No. 1 of 2022, Executive Regulations</a>: Article 15 (Ramadan hours, overtime limit, excluded categories).</li>
+        <li><a href="https://u.ae/en/information-and-services/jobs/employment-in-the-private-sector/working-hours" rel="noopener">UAE Government portal: Working hours in the private sector</a> (overtime on basic salary, 25% and 50% rates).</li>
+        <li><a href="https://www.mohre.gov.ae/en/media-center/news/17/12/2026/uae-government-issues-federal-decree-law-amending-certain-provisions-of-federal-decree-law" rel="noopener">MOHRE: Labour Law amendment, 17 December 2026</a>.</li>
+      </ul>
+      <p class="fine">Rules checked on 20 December 2026.</p>
+    </section>
+
+    <section class="wrap prose tools-strip" aria-label="More free tools">
+      <h2>More free tools</h2>
+      <a class="tool-link" href="../uae-gratuity-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="2" y="9" width="28" height="19" rx="5" fill="#1f7a6d"/><rect x="2" y="9" width="28" height="6" rx="3" fill="#1d2a44"/><circle cx="23" cy="21" r="3.2" fill="#f2a541"/><rect x="11" y="4" width="10" height="7" rx="2" fill="none" stroke="#1d2a44" stroke-width="2.4"/></svg>
+        <div><strong>UAE gratuity calculator</strong><span>Estimate your end-of-service benefit under the UAE Labour Law.</span></div>
+      </a>
+      <a class="tool-link" href="../uae-working-days-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="3" y="6" width="26" height="23" rx="5" fill="#1d2a44"/><rect x="3" y="6" width="26" height="7" rx="3.5" fill="#1f7a6d"/><rect x="9" y="2" width="3" height="7" rx="1.5" fill="#f2a541"/><rect x="20" y="2" width="3" height="7" rx="1.5" fill="#f2a541"/><path d="M10 20.5l4 4 8-8" fill="none" stroke="#f2a541" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><strong>UAE working days calculator</strong><span>Count business days, skipping weekends and UAE public holidays.</span></div>
+      </a>
+      <a class="tool-link" href="../uae-vat-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><path d="M6 3h20v26l-3.3-2.2L19.3 29 16 26.8 12.7 29l-3.4-2.2L6 29z" fill="#1d2a44"/><path d="M10 9h12M10 13h8" stroke="#fffdf8" stroke-width="2.2" stroke-linecap="round"/><circle cx="21.5" cy="20" r="6.5" fill="#f2a541"/><text x="21.5" y="23.2" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="8.5" fill="#1d2a44">5%</text></svg>
+        <div><strong>UAE VAT calculator</strong><span>Add 5% VAT to a price or take it out of a total, rounded to the fils.</span></div>
+      </a>
+      <a class="tool-link" href="../">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="3" y="6" width="26" height="23" rx="5" fill="#f2a541"/><rect x="3" y="6" width="26" height="8" rx="4" fill="#e4572e"/><rect x="9" y="2" width="3" height="8" rx="1.5" fill="#1d2a44"/><rect x="20" y="2" width="3" height="8" rx="1.5" fill="#1d2a44"/><circle cx="16" cy="21" r="4" fill="#1d2a44"/></svg>
+        <div><strong>Exact age calculator</strong><span>Your age in years, months and days, plus your Hijri age.</span></div>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A free calculator, not legal advice. Labour disputes in the UAE mainland are handled by MOHRE.</p>
+      <p><a href="../">Age calculator</a> &middot; <a href="../uae-gratuity-calculator/">Gratuity calculator</a> &middot; <a href="../uae-working-days-calculator/">Working days calculator</a> &middot; <a href="../uae-vat-calculator/">VAT calculator</a> &middot; <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="overtime.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
