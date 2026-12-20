@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Zakat Calculator UAE: Nisab, Gold, Cash and Savings in AED</title>
+  <meta name="description" content="Free zakat al-mal calculator for the UAE. Enter today's gold price, your cash, gold, silver, investments and debts. Uses the 85 g gold nisab and 2.5% rate from UAE Awqaf. An aid, not a fatwa. No sign-up.">
+  <meta name="theme-color" content="#1d2a44">
+  <link rel="canonical" href="https://cjbarnes29.github.io/exact-age/uae-zakat-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zakat calculator UAE: is zakat due on your savings, and how much?">
+  <meta property="og:description" content="Nisab from today's gold price, gold by karat, cash, investments and debts. 2.5%, step by step. Free, no sign-up.">
+  <meta property="og:url" content="https://cjbarnes29.github.io/exact-age/uae-zakat-calculator/">
+  <meta property="og:image" content="https://cjbarnes29.github.io/exact-age/uae-zakat-calculator/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="zakat.css">
+</head>
+<body>
+  <a class="skip" href="#calc">Skip to calculator</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="Zakat calculator home">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="7" fill="#1d2a44"/><path d="M19.5 5.5a10.5 10.5 0 1 0 7 18.3A8.6 8.6 0 0 1 19.5 5.5z" fill="#f2a541"/><circle cx="23" cy="10" r="1.8" fill="#fffdf8"/></svg>
+        <span>Zakat</span>
+      </a>
+      <nav aria-label="Site">
+        <a href="#rules">Rules</a>
+        <a href="../">More tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap hero-split">
+      <div>
+        <p class="kicker">UAE Awqaf nisab and rate &middot; checked 20 Dec 2026</p>
+        <h1>Is zakat due on your savings, and <em>how much?</em></h1>
+        <p class="lede">Type today&rsquo;s gold price and what you own: cash, gold, silver, investments, goods for sale and money owed to you. Take off debts due now. See whether you reach the nisab and what 2.5% comes to.</p>
+      </div>
+      <svg class="hero-art hero-cal" viewBox="0 0 300 260" width="300" height="260" aria-hidden="true">
+        <rect x="0" y="0" width="300" height="260" rx="22" fill="#efe7d8"/>
+        <path d="M108 40a44 44 0 1 0 30 76 36 36 0 0 1-30-76z" fill="#1d2a44"/>
+        <circle cx="128" cy="58" r="6" fill="#f2a541"/>
+        <g fill="#f2a541" stroke="#c98321" stroke-width="3">
+          <ellipse cx="200" cy="208" rx="46" ry="12"/>
+          <path d="M154 208v-14h92v14" />
+          <ellipse cx="200" cy="194" rx="46" ry="12"/>
+          <path d="M154 194v-14h92v14" />
+          <ellipse cx="200" cy="180" rx="46" ry="12"/>
+          <path d="M154 180v-14h92v14" />
+          <ellipse cx="200" cy="166" rx="46" ry="12"/>
+        </g>
+        <rect x="40" y="176" width="86" height="50" rx="10" fill="#fffdf8" stroke="#e4dccd" stroke-width="3"/>
+        <text x="83" y="209" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="24" fill="#1f7a6d">2.5%</text>
+        <text x="200" y="138" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#46536b">nisab: 85 g gold</text>
+      </svg>
+    </section>
+
+    <section class="wrap" aria-label="Important">
+      <p class="disclaimer"><strong>An aid, not a fatwa.</strong> This page does the arithmetic with the nisab and rate published by the UAE General Authority of Islamic Affairs, Endowments and Zakat (Awqaf). Scholars differ on some points, marked below. For your own case, ask a qualified scholar or Awqaf&rsquo;s free zakat service.</p>
+    </section>
+
+    <section class="wrap calc-grid" id="calc" aria-label="Zakat calculator">
+      <form id="zakat-form" class="card form-card" novalidate>
+        <fieldset class="group">
+          <legend>1. Today&rsquo;s prices</legend>
+          <div class="field">
+            <label for="goldPrice">Price of 1 gram of 24K gold (AED)</label>
+            <div class="money">
+              <span aria-hidden="true">AED</span>
+              <input id="goldPrice" name="goldPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="today&rsquo;s 24K rate" aria-describedby="goldPrice-hint goldPrice-error">
+            </div>
+            <p id="goldPrice-hint" class="hint">From a Dubai jeweller or a newspaper&rsquo;s gold-rate page, on the day you work out your zakat. The nisab is 85 grams of this.</p>
+            <p id="goldPrice-error" class="error" role="alert" hidden></p>
+          </div>
+          <fieldset class="seg small" aria-describedby="standard-hint">
+            <legend class="sr-only">Nisab standard</legend>
+            <label><input type="radio" name="standard" value="gold" checked> Gold nisab (85 g)</label>
+            <label><input type="radio" name="standard" value="silver"> Silver nisab (595 g)</label>
+          </fieldset>
+          <p id="standard-hint" class="hint type-hint">UAE Awqaf uses the gold nisab for cash and savings. Some scholars prefer the silver nisab, which is much lower, so more people pay. If unsure, ask a scholar.</p>
+          <div class="field" id="silverPrice-field">
+            <label for="silverPrice">Price of 1 gram of silver (AED) <span class="opt">(for silver)</span></label>
+            <div class="money">
+              <span aria-hidden="true">AED</span>
+              <input id="silverPrice" name="silverPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="today&rsquo;s rate" aria-describedby="silverPrice-hint silverPrice-error">
+            </div>
+            <p id="silverPrice-hint" class="hint">Needed only if you own silver or choose the silver nisab. Add it to also see the silver-nisab result.</p>
+            <p id="silverPrice-error" class="error" role="alert" hidden></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>2. Money</legend>
+          <div class="field">
+            <label for="cash">Cash and bank balances (AED)</label>
+            <div class="money"><span aria-hidden="true">AED</span>
+              <input id="cash" name="cash" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 50,000" aria-describedby="cash-hint cash-error"></div>
+            <p id="cash-hint" class="hint">Cash at home, current and savings accounts, deposits, and money in wallets or apps. Saved rent and salary count here.</p>
+            <p id="cash-error" class="error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="investments">Shares, funds and other investments (AED) <span class="opt">(optional)</span></label>
+            <div class="money"><span aria-hidden="true">AED</span>
+              <input id="investments" name="investments" type="text" inputmode="decimal" autocomplete="off" aria-describedby="investments-hint investments-error"></div>
+            <p id="investments-hint" class="hint">Today&rsquo;s market value. Scholars differ on long-term shares; see the notes below.</p>
+            <p id="investments-error" class="error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="receivables">Money owed to you (AED) <span class="opt">(optional)</span></label>
+            <div class="money"><span aria-hidden="true">AED</span>
+              <input id="receivables" name="receivables" type="text" inputmode="decimal" autocomplete="off" aria-describedby="receivables-hint receivables-error"></div>
+            <p id="receivables-hint" class="hint">Only loans you expect to get back. Leave out money you may never recover.</p>
+            <p id="receivables-error" class="error" role="alert" hidden></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>3. Gold you keep as savings</legend>
+          <p class="hint" id="gold-hint">Bars, coins and jewellery you do not wear. Weight in grams, by karat.</p>
+          <div class="karats">
+            <div class="field"><label for="g24">24K</label><div class="unit"><input id="g24" name="g24" type="text" inputmode="decimal" autocomplete="off" aria-describedby="gold-hint g24-error"></div><p id="g24-error" class="error" role="alert" hidden></p></div>
+            <div class="field"><label for="g22">22K</label><div class="unit"><input id="g22" name="g22" type="text" inputmode="decimal" autocomplete="off" aria-describedby="gold-hint g22-error"></div><p id="g22-error" class="error" role="alert" hidden></p></div>
+            <div class="field"><label for="g21">21K</label><div class="unit"><input id="g21" name="g21" type="text" inputmode="decimal" autocomplete="off" aria-describedby="gold-hint g21-error"></div><p id="g21-error" class="error" role="alert" hidden></p></div>
+            <div class="field"><label for="g18">18K</label><div class="unit"><input id="g18" name="g18" type="text" inputmode="decimal" autocomplete="off" aria-describedby="gold-hint g18-error"></div><p id="g18-error" class="error" role="alert" hidden></p></div>
+          </div>
+        </fieldset>
+
+        <details class="more" id="more">
+          <summary>Jewellery you wear, silver, business, debts <span class="opt">(optional)</span></summary>
+
+          <fieldset class="group">
+            <legend>Gold jewellery you wear</legend>
+            <div class="karats">
+              <div class="field"><label for="worn">Weight</label><div class="unit"><input id="worn" name="worn" type="text" inputmode="decimal" autocomplete="off" aria-describedby="worn-error"></div><p id="worn-error" class="error" role="alert" hidden></p></div>
+              <div class="field"><label for="wornKarat">Karat</label>
+                <select id="wornKarat" name="wornKarat"><option value="24">24K</option><option value="22">22K</option><option value="21" selected>21K</option><option value="18">18K</option></select></div>
+            </div>
+            <fieldset class="seg small need" id="wornRule" aria-describedby="wornRule-hint wornRule-error">
+              <legend class="sr-only">Count worn jewellery?</legend>
+              <label><input type="radio" name="wornRule" value="count"> Count it</label>
+              <label><input type="radio" name="wornRule" value="exempt"> Do not count it</label>
+            </fieldset>
+            <p id="wornRule-hint" class="hint type-hint">Scholars differ. The Hanafi school counts it. The Maliki, Shafi&rsquo;i and Hanbali schools generally do not count jewellery worn in a usual amount. Choose the view you follow, or ask a scholar.</p>
+            <p id="wornRule-error" class="error" role="alert" hidden></p>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Silver</legend>
+            <div class="karats">
+              <div class="field"><label for="silver">Weight</label><div class="unit"><input id="silver" name="silver" type="text" inputmode="decimal" autocomplete="off" aria-describedby="silver-error"></div><p id="silver-error" class="error" role="alert" hidden></p></div>
+              <div class="field"><label for="silverFineness">Purity</label>
+                <select id="silverFineness" name="silverFineness"><option value="999" selected>999 (pure)</option><option value="925">925 sterling</option></select></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Business and property</legend>
+            <div class="field">
+              <label for="trade">Goods for sale (AED)</label>
+              <div class="money"><span aria-hidden="true">AED</span>
+                <input id="trade" name="trade" type="text" inputmode="decimal" autocomplete="off" aria-describedby="trade-hint trade-error"></div>
+              <p id="trade-hint" class="hint">Stock you sell, at today&rsquo;s selling value. Not equipment, shop fittings or vehicles you use. Companies: ask about business zakat.</p>
+              <p id="trade-error" class="error" role="alert" hidden></p>
+            </div>
+            <div class="field">
+              <label for="resale">Land or property bought to resell (AED)</label>
+              <div class="money"><span aria-hidden="true">AED</span>
+                <input id="resale" name="resale" type="text" inputmode="decimal" autocomplete="off" aria-describedby="resale-hint resale-error"></div>
+              <p id="resale-hint" class="hint">Market value. Your home and property you rent out are not counted; rent you have saved is counted as cash.</p>
+              <p id="resale-error" class="error" role="alert" hidden></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Debts</legend>
+            <div class="field">
+              <label for="debts">Debts due now (AED)</label>
+              <div class="money"><span aria-hidden="true">AED</span>
+                <input id="debts" name="debts" type="text" inputmode="decimal" autocomplete="off" aria-describedby="debts-hint debts-error"></div>
+              <p id="debts-hint" class="hint">Money you must pay now: unpaid bills, a loan already due, or the current instalment. Not the whole of a long-term mortgage or car loan. Scholars differ here.</p>
+              <p id="debts-error" class="error" role="alert" hidden></p>
+            </div>
+          </fieldset>
+        </details>
+
+        <fieldset class="seg small hawl" aria-describedby="hawl-hint">
+          <legend class="sr-only">A full lunar year</legend>
+          <label><input type="radio" name="hawl" value="yes" checked> A lunar year has passed</label>
+          <label><input type="radio" name="hawl" value="no"> Not yet</label>
+        </fieldset>
+        <p id="hawl-hint" class="hint type-hint">Zakat is due once your wealth has stayed at or above the nisab for a full Hijri year (about 354 days). Many people use a fixed date, such as 1 Ramadan.</p>
+
+        <div class="actions">
+          <button type="submit" class="btn primary" id="go">Calculate</button>
+          <button type="reset" class="btn ghost">Clear</button>
+        </div>
+      </form>
+
+      <section id="result" class="card result-card" aria-live="polite" aria-atomic="true">
+        <div id="empty" class="empty">
+          <svg aria-hidden="true" viewBox="0 0 64 64" width="56" height="56"><circle cx="32" cy="32" r="28" fill="none" stroke="#c9bda8" stroke-width="3" stroke-dasharray="6 6"/><path d="M38 16a17 17 0 1 0 11 29.6A14 14 0 0 1 38 16z" fill="none" stroke="#f2a541" stroke-width="3.5" stroke-linejoin="round"/></svg>
+          <p><strong>Your result will appear here.</strong><br>Enter today&rsquo;s gold price and your cash. The result updates as you type.</p>
+        </div>
+
+        <div id="filled" hidden>
+          <p class="result-label" id="r-label">Zakat to pay</p>
+          <p class="total"><span class="cur">AED</span> <span id="r-total">0.00</span></p>
+          <p class="status ok" id="r-status"></p>
+
+          <dl class="stats">
+            <div><dt>What you own</dt><dd id="r-assets"></dd></div>
+            <div><dt>Debts taken off</dt><dd id="r-debts"></dd></div>
+            <div><dt>Zakatable wealth</dt><dd id="r-net"></dd></div>
+            <div><dt id="r-nisab-label">Nisab</dt><dd id="r-nisab"></dd></div>
+          </dl>
+
+          <table class="breakdown hl-table">
+            <caption>How it adds up</caption>
+            <thead><tr><th scope="col">Item</th><th scope="col">How</th><th scope="col">AED</th></tr></thead>
+            <tbody id="b-rows"></tbody>
+            <tfoot><tr><th scope="row">Zakat</th><td id="b-how"></td><td id="b-total"></td></tr></tfoot>
+          </table>
+
+          <p class="compare" id="r-compare" hidden></p>
+          <p class="status warn" id="r-warn" hidden></p>
+
+          <div class="actions result-actions">
+            <button type="button" class="btn ghost" id="copy">Copy summary</button>
+            <span id="copy-msg" class="copy-msg" role="status"></span>
+          </div>
+          <p class="fine">An estimate to help you, not a fatwa. Values depend on the prices you type. For your own situation, ask a qualified scholar or <a href="https://www.awqaf.gov.ae/" rel="noopener">UAE Awqaf</a>.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="wrap prose" id="how">
+      <h2>A worked example</h2>
+      <p>The prices here are made-up round numbers to show the method. Use the real prices on your zakat day.</p>
+      <p>Say 24K gold is <strong>AED 500 a gram</strong>. A person has had at least the nisab for a full Hijri year. They have <strong>AED 50,000</strong> in the bank, <strong>40 grams of 21K gold</strong> coins kept as savings, and a <strong>AED 5,000</strong> credit card bill due now.</p>
+      <ol>
+        <li><strong>Nisab:</strong> 85 g &times; AED 500 = <strong>AED 42,500</strong>.</li>
+        <li><strong>Gold:</strong> 21K is 21/24 pure, so 40 g holds 35 g of pure gold. 35 &times; AED 500 = <strong>AED 17,500</strong>.</li>
+        <li><strong>Total owned:</strong> 50,000 + 17,500 = AED 67,500. Less the AED 5,000 due now: <strong>AED 62,500</strong>.</li>
+        <li>AED 62,500 is above the nisab, so zakat is due: 2.5% &times; 62,500 = <strong>AED 1,562.50</strong>.</li>
+      </ol>
+      <p>With only AED 30,000 in the bank and no gold, the total is below AED 42,500, so no zakat is due on the gold nisab. On the silver nisab it could be due: at AED 6 a gram, 595 g of silver is only AED 3,570.</p>
+    </section>
+
+    <section class="wrap prose" id="rules">
+      <h2>The rules this calculator uses</h2>
+      <div class="two-col">
+        <div class="box ok">
+          <h3>Counted</h3>
+          <ul>
+            <li><strong>Cash and bank balances</strong>, in any currency, at today&rsquo;s value in AED.</li>
+            <li><strong>Gold and silver</strong> kept as savings: bars, coins, and jewellery you do not wear. Gold of 22K, 21K or 18K is counted by its pure gold content (karat &divide; 24).</li>
+            <li><strong>Shares, funds and investments</strong> at market value.</li>
+            <li><strong>Goods for sale</strong> and <strong>property bought to resell</strong>, at today&rsquo;s value.</li>
+            <li><strong>Money owed to you</strong> that you expect to get back.</li>
+          </ul>
+        </div>
+        <div class="box no">
+          <h3>Not counted</h3>
+          <ul>
+            <li>The <strong>home you live in</strong>, your car, furniture, clothes and personal things.</li>
+            <li><strong>Tools and equipment</strong> you use for work.</li>
+            <li><strong>Property you rent out</strong> (the rent you have saved is counted as cash).</li>
+            <li>Money you expect never to get back.</li>
+          </ul>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Nisab:</strong> the value of 85 g of pure gold for cash and trade goods; 595 g for silver (UAE Awqaf).</li>
+        <li><strong>Rate:</strong> 2.5% of the zakatable wealth, once it reaches the nisab.</li>
+        <li><strong>Year (hawl):</strong> a full Hijri year from the day your wealth reached the nisab. Awqaf: if it falls below the nisab during the year, the year starts again when it reaches the nisab.</li>
+      </ul>
+    </section>
+
+    <section class="wrap prose" id="differ">
+      <h2>Where scholars differ</h2>
+      <p>On these points there is more than one view. The calculator lets you choose or explains its choice; it does not decide for you.</p>
+      <ul>
+        <li><strong>Jewellery you wear:</strong> counted in the Hanafi school; generally not counted, if worn in a usual amount, in the Maliki, Shafi&rsquo;i and Hanbali schools. You choose.</li>
+        <li><strong>Gold or silver nisab for cash:</strong> UAE Awqaf uses gold, the default here. Some scholars prefer silver, which brings more people into zakat.</li>
+        <li><strong>Debts:</strong> views differ on which debts reduce zakat. This calculator takes off only what you type as due now, and warns you not to enter a whole long-term loan.</li>
+        <li><strong>Long-term shares and funds:</strong> some pay on the full market value; others only on the zakatable part of the company&rsquo;s assets.</li>
+        <li><strong>Pensions, end-of-service gratuity not yet paid and locked savings plans</strong>: often not counted until you can take the money. Not included here; ask a scholar.</li>
+      </ul>
+      <p>For a ruling on your own case, use Awqaf&rsquo;s free zakat calculation and fatwa service (phone 800 8222, or the Awqaf app or WhatsApp), or ask the <a href="https://www.iacad.gov.ae/" rel="noopener">Islamic Affairs and Charitable Activities Department (IACAD)</a> in Dubai.</p>
+    </section>
+
+    <section class="wrap prose" id="covers">
+      <h2>What this calculator does not cover</h2>
+      <ul>
+        <li><strong>Zakat al-fitr</strong>, the small payment per person before Eid al-Fitr. The UAE Fatwa Council sets the amount each Ramadan.</li>
+        <li><strong>Company zakat</strong>, farm produce and livestock, which have their own rules.</li>
+        <li>Where and to whom to pay. Use an official channel you trust.</li>
+      </ul>
+    </section>
+
+    <section class="wrap prose" id="faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>Why do I have to type the gold price?</summary><p>Gold prices change every day, and there is no free official price feed we can use. Typing the price you see on your zakat day keeps the result honest and lets you use the same price as your jeweller or bank.</p></details>
+      <details><summary>Which gold price should I use?</summary><p>The 24K price per gram. The nisab is 85 g of pure gold, so the calculator turns 22K, 21K and 18K into their pure gold content itself.</p></details>
+      <details><summary>Do I pay zakat on my salary?</summary><p>Not when you receive it. What you have saved from it and still have on your zakat day counts as cash.</p></details>
+      <details><summary>Do I pay zakat on my house or car?</summary><p>No, not on a home you live in or a car you use. Property bought to resell is different and is counted.</p></details>
+      <details><summary>When should I pay?</summary><p>When a full Hijri year has passed since your wealth reached the nisab. Many people pick one date each year, such as in Ramadan, and work out everything on that day.</p></details>
+      <details><summary>Do you store what I enter?</summary><p>No. The calculation happens on your device. Nothing is sent or saved. See the <a href="../privacy.html">privacy page</a>.</p></details>
+    </section>
+
+    <section class="wrap prose" id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.awqaf.gov.ae/assets/servicesguide/ServicesGuide-EN.pdf" rel="noopener">UAE General Authority of Islamic Affairs, Endowments and Zakat: Services Guide, April 2026</a> (zakat calculation service: nisab 85 g of pure gold, 595 g of silver, cash and trade goods by the gold nisab, 2.5% on cash, when the year starts and restarts; free calculation and fatwa service).</li>
+        <li><a href="https://www.khaleejtimes.com/uae/national-zakat-platform-all-you-need-to-know" rel="noopener">Khaleej Times: the UAE National Zakat Platform</a> (2.5% of qualifying wealth held for a full lunar year; assets less liabilities).</li>
+        <li><a href="https://www.muis.gov.sg/officeofthemufti/Fatwa/Zakat-On-Gold-Jewellery" rel="noopener">Office of the Mufti, Singapore: zakat on gold jewellery</a> and <a href="https://dar-alifta.org/en/fatwa/details/7733/paying-zakat-on-jewelry" rel="noopener">Dar al-Ifta, Egypt: paying zakat on jewellery</a> (examples of the different views on jewellery that is worn).</li>
+      </ul>
+      <p class="fine">Checked on 20 December 2026. The nisab in grams and the 2.5% rate do not change; the AED value of the nisab changes with the gold price every day.</p>
+    </section>
+
+    <section class="wrap prose tools-strip" aria-label="More free tools">
+      <h2>More free tools</h2>
+      <a class="tool-link" href="../">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="3" y="6" width="26" height="23" rx="5" fill="#f2a541"/><rect x="3" y="6" width="26" height="8" rx="4" fill="#e4572e"/><rect x="9" y="2" width="3" height="8" rx="1.5" fill="#1d2a44"/><rect x="20" y="2" width="3" height="8" rx="1.5" fill="#1d2a44"/><circle cx="16" cy="21" r="4" fill="#1d2a44"/></svg>
+        <div><strong>Exact age calculator</strong><span>Your age in years, months and days, plus your Hijri age.</span></div>
+      </a>
+      <a class="tool-link" href="../uae-gratuity-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="2" y="9" width="28" height="19" rx="5" fill="#1f7a6d"/><rect x="2" y="9" width="28" height="6" rx="3" fill="#1d2a44"/><circle cx="23" cy="21" r="3.2" fill="#f2a541"/><rect x="11" y="4" width="10" height="7" rx="2" fill="none" stroke="#1d2a44" stroke-width="2.4"/></svg>
+        <div><strong>UAE gratuity calculator</strong><span>Estimate your end-of-service benefit under the UAE Labour Law.</span></div>
+      </a>
+      <a class="tool-link" href="../uae-home-loan-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><path d="M4 15L16 4l12 11v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#1d2a44"/><rect x="13" y="19" width="6" height="10" rx="1.5" fill="#f2a541"/><circle cx="25" cy="8" r="2.6" fill="#e4572e"/></svg>
+        <div><strong>UAE home loan calculator</strong><span>How much you can borrow, the monthly instalment and the cash you need upfront.</span></div>
+      </a>
+      <a class="tool-link" href="../uae-working-days-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="3" y="6" width="26" height="23" rx="5" fill="#1d2a44"/><rect x="3" y="6" width="26" height="7" rx="3.5" fill="#1f7a6d"/><rect x="9" y="2" width="3" height="7" rx="1.5" fill="#f2a541"/><rect x="20" y="2" width="3" height="7" rx="1.5" fill="#f2a541"/><path d="M10 20.5l4 4 8-8" fill="none" stroke="#f2a541" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><strong>UAE working days calculator</strong><span>Count business days, skipping weekends and UAE public holidays.</span></div>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A free aid, not a fatwa and not an official Awqaf tool. For rulings, contact <a href="https://www.awqaf.gov.ae/" rel="noopener">UAE Awqaf</a> or a qualified scholar.</p>
+      <p><a href="../">Age calculator</a> &middot; <a href="../uae-gratuity-calculator/">Gratuity calculator</a> &middot; <a href="../uae-working-days-calculator/">Working days calculator</a> &middot; <a href="../uae-vat-calculator/">VAT calculator</a> &middot; <a href="../uae-overtime-calculator/">Overtime calculator</a> &middot; <a href="../uae-leave-salary-calculator/">Leave salary calculator</a> &middot; <a href="../uae-loan-emi-calculator/">Loan EMI calculator</a> &middot; <a href="../uae-home-loan-calculator/">Home loan calculator</a> &middot; <a href="../dubai-dewa-bill-calculator/">DEWA bill calculator</a> &middot; <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="../uae-overtime-calculator/overtime.js"></script>
+  <script src="../uae-home-loan-calculator/mortgage.js"></script>
+  <script src="zakat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

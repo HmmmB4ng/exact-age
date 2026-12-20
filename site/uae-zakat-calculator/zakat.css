@@ -1,0 +1,16 @@
+/* Zakat calculator (Week 14). Kept in its own file so it does not clash with shared styles.css. */
+.group { border: 1px solid var(--line); border-radius: 14px; padding: 1rem; margin: 0 0 1.1rem; background: #fff; min-width: 0; }
+.group > legend { font: 700 1.1rem/1.2 var(--serif); padding: 0 .4rem; }
+.group .field:last-child { margin-bottom: 0; }
+.karats { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.karats .field { margin: 0; }
+.karats input { padding-right: 2.2rem; }
+.unit { position: relative; }
+.unit::after { content: "g"; position: absolute; right: .9rem; top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--ink-soft); pointer-events: none; }
+.seg.need[aria-invalid="true"] { box-shadow: 0 0 0 2px var(--error); }
+.status.neutral { background: #eef0f4; color: var(--ink); }
+.compare { margin: .8rem 0 0; padding: .7rem .9rem; border-radius: 12px; border: 1px dashed var(--line); font-size: .95rem; }
+.disclaimer { border-left: 5px solid var(--saffron); background: var(--paper); padding: .8rem 1rem; border-radius: 0 12px 12px 0; }
+#gold-hint { margin: 0 0 .7rem; }
+#wornRule { margin-top: .9rem; }
+.seg.hawl { margin-top: 1rem; }
