@@ -1,6 +1,8 @@
-# Deployment (free) - needs your approval before going live
+# Deployment (free)
 
-Nothing has been published. Publishing makes the site public, so it waits for your OK.
+**Live since 2026-12-20 at https://cjbarnes29.github.io/exact-age/** (GitHub Pages, chosen by you).
+Every push to `main` runs the tests and redeploys automatically (`.github/workflows/pages.yml`).
+Move to Cloudflare Pages (steps below) **before adding ads**, because GitHub Pages does not allow running an online business.
 
 ## Free hosts compared (checked 2026-12-20)
 | Host | Free limits | Commercial use | Verdict |
@@ -18,5 +20,5 @@ Nothing has been published. Publishing makes the site public, so it waits for yo
 6. Record the URL in PROJECT-REGISTER.md.
 
 ## Before/after launch
-- Add `sitemap.xml` once the final URL is known (needs the real address).
+- `site/sitemap.xml` lists the live pages (update it if the address changes).
 - Submit the URL to Google Search Console (free, needs a Google sign-in, ask first).

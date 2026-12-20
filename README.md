@@ -3,7 +3,9 @@
 A free, fast, private age calculator. Plain HTML, CSS and JavaScript: no server, no database,
 no accounts, no paid APIs, no tracking. Total size about 28 KB.
 
-**Try it:** double-click `site/index.html`. It opens in your browser and works offline.
+**Live:** https://cjbarnes29.github.io/exact-age/
+
+**Offline:** double-click `site/index.html`. It opens in your browser and works offline.
 
 ## What it does
 - Exact age in years, months and days
