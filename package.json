@@ -1,0 +1,11 @@
+{
+  "name": "exact-age-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static age calculator: exact age, next birthday countdown, Hijri age. No dependencies.",
+  "scripts": {
+    "test": "node --test tests/age.test.js",
+    "test:ui": "node tests/ui.check.js"
+  },
+  "license": "MIT"
+}

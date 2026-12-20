@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Age Calculator: Exact Age in Years, Months and Days (plus Hijri Age)</title>
+  <meta name="description" content="Free age calculator. Get your exact age in years, months and days, a countdown to your next birthday, the weekday you were born, and your age in Hijri years. No sign-up, nothing stored.">
+  <meta name="theme-color" content="#1d2a44">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#calc">Skip to calculator</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="Exact Age home">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28"><rect x="3" y="6" width="26" height="23" rx="5" fill="#f2a541"/><rect x="3" y="6" width="26" height="8" rx="4" fill="#e4572e"/><rect x="9" y="2" width="3" height="8" rx="1.5" fill="#1d2a44"/><rect x="20" y="2" width="3" height="8" rx="1.5" fill="#1d2a44"/><circle cx="16" cy="21" r="4" fill="#1d2a44"/></svg>
+        <span>Exact&nbsp;Age</span>
+      </a>
+      <nav aria-label="Page sections">
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <h1>How old are you, <em>exactly?</em></h1>
+      <p class="lede">Enter your date of birth to see your age in years, months and days, how long until your next birthday, and your age on the Hijri calendar.</p>
+    </section>
+
+    <section class="wrap calc-grid" id="calc" aria-label="Age calculator">
+      <form id="age-form" class="card form-card" novalidate>
+        <div class="field">
+          <label for="birth">Date of birth</label>
+          <input id="birth" name="birth" type="date" required autocomplete="bday" aria-describedby="birth-hint birth-error">
+          <p id="birth-hint" class="hint">Tap the box to pick a date, or type it.</p>
+          <p id="birth-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <details class="field more">
+          <summary>Age on a different date <span class="opt">(optional)</span></summary>
+          <label for="asof">Calculate age on</label>
+          <input id="asof" name="asof" type="date" aria-describedby="asof-hint asof-error">
+          <p id="asof-hint" class="hint">Leave empty to use today. Useful for forms, visas and school cut-off dates.</p>
+          <p id="asof-error" class="error" role="alert" hidden></p>
+        </details>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Calculate age</button>
+          <button type="reset" class="btn ghost">Clear</button>
+        </div>
+      </form>
+
+      <section id="result" class="card result-card" aria-live="polite" aria-atomic="true">
+        <div id="empty" class="empty">
+          <svg aria-hidden="true" viewBox="0 0 64 64" width="56" height="56"><circle cx="32" cy="32" r="28" fill="none" stroke="#c9bda8" stroke-width="3" stroke-dasharray="6 6"/><path d="M32 18v15l9 6" fill="none" stroke="#1d2a44" stroke-width="4" stroke-linecap="round"/></svg>
+          <p><strong>Your result will appear here.</strong><br>Start by entering your date of birth.</p>
+        </div>
+
+        <div id="filled" hidden>
+          <p class="result-label" id="result-label">Your age today</p>
+          <div class="big-age">
+            <div><span class="num" id="r-years">0</span><span class="unit" id="u-years">years</span></div>
+            <div><span class="num" id="r-months">0</span><span class="unit" id="u-months">months</span></div>
+            <div><span class="num" id="r-days">0</span><span class="unit" id="u-days">days</span></div>
+          </div>
+
+          <div class="birthday" id="birthday-box">
+            <p class="bday-title" id="bday-title"></p>
+            <p class="bday-sub" id="bday-sub"></p>
+            <div class="bar" aria-hidden="true"><span id="bday-bar"></span></div>
+          </div>
+
+          <dl class="stats">
+            <div><dt>Born on a</dt><dd id="s-weekday"></dd></div>
+            <div><dt>Total days</dt><dd id="s-days"></dd></div>
+            <div><dt>Total weeks</dt><dd id="s-weeks"></dd></div>
+            <div><dt>Total months</dt><dd id="s-months"></dd></div>
+            <div class="wide" id="hijri-row"><dt>Hijri age</dt><dd id="s-hijri"></dd></div>
+          </dl>
+        </div>
+      </section>
+    </section>
+
+    <section class="wrap prose" id="how">
+      <h2>How the calculation works</h2>
+      <p>Your age is counted the way people normally count it: first the whole years, then the whole months since your last “month-birthday”, then the days left over. For example, someone born on 15 March 2000 is exactly 25 years, 9 months and 5 days old on 20 December 2025.</p>
+      <h3>Short months and month-ends</h3>
+      <p>If you were born on the 31st, a month without a 31st day uses its last day instead. So a person born on 31 January reaches “one month older” on 28 February (or 29 February in a leap year).</p>
+      <h3>Born on 29 February?</h3>
+      <p>In years without 29 February, this calculator treats <strong>28 February</strong> as your birthday. Some countries legally use 1 March instead, so for official purposes check your local rules.</p>
+      <h3>Which “today” is used?</h3>
+      <p>“Today” is the date shown on your own device, in your own time zone. Everything runs in your browser. Your date of birth is never sent anywhere or saved.</p>
+      <h3>Hijri age</h3>
+      <p>The Hijri age uses the Umm al-Qura calendar built into your browser. Official dates based on moon sighting can differ by a day, so treat the Hijri result as a close guide. Because Hijri years are about 11 days shorter, your Hijri age is usually higher than your Gregorian age once you pass your early thirties.</p>
+    </section>
+
+    <section class="wrap prose" id="faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>Is this age calculator free?</summary><p>Yes. There is no sign-up, no account, and nothing to install.</p></details>
+      <details><summary>Do you store my date of birth?</summary><p>No. The calculation happens on your device. Nothing you type is sent to a server or kept after you close the page. See the <a href="privacy.html">privacy page</a>.</p></details>
+      <details><summary>Can I find my age on a past or future date?</summary><p>Yes. Open “Age on a different date” and choose any date on or after your birth date, for example a school admission cut-off or a visa application date.</p></details>
+      <details><summary>Why is my Hijri age higher than my normal age?</summary><p>A Hijri year has about 354 days, roughly 11 days fewer than a Gregorian year. Over about 33 years that adds up to one extra Hijri year.</p></details>
+      <details><summary>Why does my result say 0 days until my birthday?</summary><p>That means today is your birthday. Happy birthday!</p></details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Exact Age is a free tool. Results are for general information; for legal or official use, confirm with the relevant authority.</p>
+      <p><a href="privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="age.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
