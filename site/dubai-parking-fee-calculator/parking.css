@@ -1,0 +1,22 @@
+/* Dubai parking fee calculator (Week 15). Own file so it does not clash with shared styles.css. */
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.row2 .field { margin-bottom: 1.1rem; min-width: 0; }
+input[type="time"] {
+  width: 100%; min-height: 52px; padding: .7rem .9rem;
+  font: 600 1.1rem var(--sans); color: var(--ink);
+  background: #fff; border: 2px solid var(--line); border-radius: 12px;
+}
+input[type="time"]:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 4px rgba(242, 165, 65, .35); }
+input[type="time"][aria-invalid="true"] { border-color: var(--error); background: #fff7f6; }
+#zone-hint strong { font-variant-numeric: tabular-nums; }
+.more .check { margin-top: .4rem; }
+.more .trips { margin-top: .8rem; }
+.compare { margin: .8rem 0 0; padding: .7rem .9rem; border-radius: 12px; border: 1px dashed var(--line); font-size: .95rem; }
+.band { display: inline-block; padding: .05rem .5rem; border-radius: 999px; font-size: .75rem; font-weight: 700; white-space: nowrap; margin-left: .3rem; }
+.band.peak { background: #fde3da; color: #8a2a10; }
+.band.nonpeak { background: #e3f2ee; color: #145a50; }
+.tariff-table { min-width: 560px; }
+.tariff-table td, .tariff-table thead th { text-align: right; white-space: nowrap; }
+.tariff-table tbody th { white-space: nowrap; }
+.tariff-table td:nth-child(2) { color: var(--ink); }
+#tariffs h3, #how h3 { font: 700 1.2rem/1.3 var(--serif); margin: 1.2rem 0 .4rem; }

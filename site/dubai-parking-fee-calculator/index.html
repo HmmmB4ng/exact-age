@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Dubai Parking Fee Calculator 2026: Parkin Zones, Peak Hours, VAT</title>
+  <meta name="description" content="Free Dubai parking fee calculator. Pick the zone code on the sign (A, B, C, D, AP, BP, CP, DP and more), the time and how long you stay. See the ticket to buy, peak or non-peak price with 5% VAT, and the free hours. No sign-up.">
+  <meta name="theme-color" content="#1d2a44">
+  <link rel="canonical" href="https://cjbarnes29.github.io/exact-age/dubai-parking-fee-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dubai parking fee calculator: what will this stay cost?">
+  <meta property="og:description" content="Zone code, time and length of stay in; ticket and price with VAT out. Peak hours, Sundays, Ramadan and multi-storey. Free, no sign-up.">
+  <meta property="og:url" content="https://cjbarnes29.github.io/exact-age/dubai-parking-fee-calculator/">
+  <meta property="og:image" content="https://cjbarnes29.github.io/exact-age/dubai-parking-fee-calculator/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="parking.css">
+</head>
+<body>
+  <a class="skip" href="#calc">Skip to calculator</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="Dubai parking fee calculator home">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="7" fill="#1d2a44"/><path d="M11 25V7h6.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="#f2a541" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Parking</span>
+      </a>
+      <nav aria-label="Site">
+        <a href="#tariffs">Tariffs</a>
+        <a href="../">More tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap hero-split">
+      <div>
+        <p class="kicker">Parkin tariffs with 5% VAT &middot; checked 21 Dec 2026</p>
+        <h1>What will parking in Dubai <em>cost you?</em></h1>
+        <p class="lede">Pick the zone code on the parking sign, when you arrive and how long you stay. See which ticket to buy, the price at peak or non-peak rate, and how much of your stay is free.</p>
+      </div>
+      <svg class="hero-art hero-cal" viewBox="0 0 300 260" width="300" height="260" aria-hidden="true">
+        <rect x="0" y="0" width="300" height="260" rx="22" fill="#efe7d8"/>
+        <rect x="34" y="30" width="96" height="140" rx="12" fill="#1d2a44"/>
+        <path d="M66 140V60h22a20 20 0 0 1 0 40H66" fill="none" stroke="#f2a541" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="78" y="170" width="8" height="66" fill="#46536b"/>
+        <rect x="150" y="60" width="120" height="76" rx="12" fill="#fffdf8" stroke="#e4dccd" stroke-width="3"/>
+        <text x="210" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#46536b">Zone CP &middot; 2 h</text>
+        <text x="210" y="120" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="24" fill="#1f7a6d">AED 5.25</text>
+        <g transform="translate(150 166)">
+          <rect width="120" height="54" rx="16" fill="#e4572e"/>
+          <rect x="14" y="-14" width="92" height="26" rx="10" fill="#e4572e"/>
+          <circle cx="28" cy="54" r="12" fill="#1d2a44"/><circle cx="92" cy="54" r="12" fill="#1d2a44"/>
+          <rect x="24" y="-8" width="32" height="14" rx="4" fill="#bfe3f2"/><rect x="64" y="-8" width="32" height="14" rx="4" fill="#bfe3f2"/>
+        </g>
+      </svg>
+    </section>
+
+    <section class="wrap calc-grid" id="calc" aria-label="Parking fee calculator">
+      <form id="parking-form" class="card form-card" novalidate>
+        <div class="field">
+          <label for="zone">Zone code on the parking sign</label>
+          <select id="zone" name="zone" aria-describedby="zone-hint zone-error">
+            <option value="">Choose a zone</option>
+          </select>
+          <p id="zone-hint" class="hint">The code is on the blue Parkin sign and the meter: a number followed by letters, such as <strong>123C</strong> or <strong>123AP</strong>. The letters are the zone. A <strong>P</strong> at the end means premium.</p>
+          <p id="zone-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <fieldset class="seg seg3 small" id="day" aria-describedby="day-hint">
+          <legend class="sr-only">Day</legend>
+          <label><input type="radio" name="day" value="weekday" checked> Mon to Sat</label>
+          <label><input type="radio" name="day" value="sunday"> Sunday</label>
+          <label><input type="radio" name="day" value="holiday"> Public holiday</label>
+        </fieldset>
+        <p id="day-hint" class="hint type-hint">Street parking is free on Sundays and public holidays, except in 24-hour zones. Multi-storey car parks always charge.</p>
+
+        <div class="row2">
+          <div class="field">
+            <label for="start">Arrive at</label>
+            <input id="start" name="start" type="time" step="300" aria-describedby="start-error">
+            <p id="start-error" class="error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="duration">Stay for</label>
+            <select id="duration" name="duration" aria-describedby="duration-error"></select>
+            <p id="duration-error" class="error" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <details class="more" id="more">
+          <summary>Ramadan, SMS, events, weekly use <span class="opt">(optional)</span></summary>
+          <label class="check"><input type="checkbox" id="ramadan" name="ramadan"> Ramadan timings (paid 8 AM&ndash;6 PM and 8 PM&ndash;midnight)</label>
+          <label class="check"><input type="checkbox" id="sms" name="sms"> I pay by SMS (+30 fils a ticket)</label>
+          <label class="check" id="event-row"><input type="checkbox" id="event" name="event"> Event at Dubai World Trade Centre (zone X)</label>
+          <div class="field trips">
+            <label for="trips">Times a week you park like this <span class="opt">(optional)</span></label>
+            <input id="trips" name="trips" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 5" aria-describedby="trips-hint trips-error">
+            <p id="trips-hint" class="hint">Shows the cost per month and per year.</p>
+            <p id="trips-error" class="error" role="alert" hidden></p>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button type="submit" class="btn primary" id="go">Calculate</button>
+          <button type="reset" class="btn ghost">Clear</button>
+        </div>
+      </form>
+
+      <section id="result" class="card result-card" aria-live="polite" aria-atomic="true">
+        <div id="empty" class="empty">
+          <svg aria-hidden="true" viewBox="0 0 64 64" width="56" height="56"><circle cx="32" cy="32" r="28" fill="none" stroke="#c9bda8" stroke-width="3" stroke-dasharray="6 6"/><path d="M25 46V18h9a8 8 0 0 1 0 16h-9" fill="none" stroke="#f2a541" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p><strong>Your price will appear here.</strong><br>Choose the zone code from the parking sign. The result updates as you change anything.</p>
+        </div>
+
+        <div id="filled" hidden>
+          <p class="result-label" id="r-label">Parking fee</p>
+          <p class="total"><span class="cur">AED</span> <span id="r-total">0.00</span></p>
+          <p class="status ok" id="r-status"></p>
+
+          <dl class="stats">
+            <div><dt>Zone</dt><dd id="r-zone"></dd></div>
+            <div><dt>Your stay</dt><dd id="r-stay"></dd></div>
+            <div><dt>Paid time</dt><dd id="r-paid"></dd></div>
+            <div><dt>Free time</dt><dd id="r-free"></dd></div>
+          </dl>
+
+          <table class="breakdown" id="b-table">
+            <caption>Tickets to buy</caption>
+            <thead><tr><th scope="col">Paid time</th><th scope="col">Ticket</th><th scope="col">AED</th></tr></thead>
+            <tbody id="b-rows"></tbody>
+            <tfoot><tr><th scope="row">Total</th><td id="b-how"></td><td id="b-total"></td></tr></tfoot>
+          </table>
+
+          <p class="compare" id="r-month" hidden></p>
+          <p class="status warn" id="r-warn" hidden></p>
+
+          <div class="actions result-actions">
+            <button type="button" class="btn ghost" id="copy">Copy summary</button>
+            <span id="copy-msg" class="copy-msg" role="status"></span>
+          </div>
+          <p class="fine">An estimate from Parkin&rsquo;s published tariffs, not an official Parkin or RTA tool. The sign, the meter and the Parkin app show the price you actually pay.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="wrap prose" id="how">
+      <h2>How parking fees work in Dubai</h2>
+      <ul>
+        <li><strong>Paid hours:</strong> most public parking charges <strong>8 AM to 10 PM, Monday to Saturday</strong>. Before 8 AM, after 10 PM, on Sundays and on public holidays it is free, unless the sign says 24 hours.</li>
+        <li><strong>Peak hours:</strong> <strong>8&ndash;10 AM and 4&ndash;8 PM</strong>. In most zones a ticket costs more in peak hours. Premium zones (with a P, like AP or CP) cost AED 6.30 an hour at peak.</li>
+        <li><strong>Roadside or car park:</strong> zones A and C are roadside; B and D are car parks (plots) with cheaper long stays and a 14-hour day ticket.</li>
+        <li><strong>VAT:</strong> since 1 June 2026, 5% VAT is included in every Parkin price. A AED 4 hour is now AED 4.20.</li>
+        <li><strong>Multi-storey car parks:</strong> open 24/7, AED 5.25 an hour or AED 42 for 24 hours, every day including Sundays and holidays.</li>
+      </ul>
+      <h3>A worked example</h3>
+      <p>You park in a <strong>zone C</strong> street on a Tuesday at <strong>11 AM</strong> for <strong>2 hours</strong>. 11 AM is non-peak, so the 2-hour ticket is <strong>AED 5.25</strong>. Arrive at 9 AM instead and it is peak time: the same ticket costs <strong>AED 8.40</strong>. In a premium <strong>CP</strong> street at 9 AM, it is <strong>AED 12.60</strong>.</p>
+      <p>Park in zone A at <strong>9 PM</strong> for 3 hours and you pay for only the first hour (<strong>AED 4.20</strong>): from 10 PM it is free.</p>
+    </section>
+
+    <section class="wrap prose" id="tariffs">
+      <h2>Dubai parking tariffs 2026 (with VAT)</h2>
+      <p>Prices in AED for one ticket, non-peak / peak, as Parkin publishes them. A dash means Parkin does not sell that ticket in the zone.</p>
+      <div class="table-scroll">
+        <table class="breakdown tariff-table" id="tariff-table">
+          <caption>Standard and premium zones, 8 AM&ndash;10 PM, Monday to Saturday</caption>
+          <thead><tr><th scope="col">Zone</th><th scope="col">1 h</th><th scope="col">2 h</th><th scope="col">3 h</th><th scope="col">4 h</th><th scope="col">Day (14 h)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A roadside</th><td>4.20</td><td>8.40</td><td>12.60</td><td>16.80</td><td>&ndash;</td></tr>
+            <tr><th scope="row">B car park</th><td>3.15 / 4.20</td><td>6.30 / 8.40</td><td>9.45 / 12.60</td><td>12.60 / 16.80</td><td>31.50</td></tr>
+            <tr><th scope="row">C roadside</th><td>2.10 / 4.20</td><td>5.25 / 8.40</td><td>8.40 / 12.60</td><td>11.55 / 16.80</td><td>&ndash;</td></tr>
+            <tr><th scope="row">D car park</th><td>2.10 / 4.20</td><td>4.20 / 8.40</td><td>5.25 / 12.60</td><td>7.35 / 16.80</td><td>21.00</td></tr>
+            <tr><th scope="row">AP premium roadside</th><td>4.20 / 6.30</td><td>8.40 / 12.60</td><td>12.60 / 18.90</td><td>16.80 / 25.20</td><td>&ndash;</td></tr>
+            <tr><th scope="row">BP premium car park</th><td>3.15 / 6.30</td><td>6.30 / 12.60</td><td>9.45 / 18.90</td><td>12.60 / 25.20</td><td>42.00</td></tr>
+            <tr><th scope="row">CP premium roadside</th><td>2.10 / 6.30</td><td>5.25 / 12.60</td><td>8.40 / 18.90</td><td>11.55 / 25.20</td><td>&ndash;</td></tr>
+            <tr><th scope="row">DP premium car park</th><td>2.10 / 6.30</td><td>4.20 / 12.60</td><td>5.25 / 18.90</td><td>7.35 / 25.20</td><td>31.50</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Area zones such as JLT (E, I, J, K, L), Media City (F), Dubai Hills (G), Business Bay (GP), International City (Q) and the 24-hour zones (M, MP, N, V, W) have their own prices. Choose them in the calculator above.</p>
+    </section>
+
+    <section class="wrap prose" id="covers">
+      <h2>What this calculator does not know</h2>
+      <ul>
+        <li><strong>A ticket that runs from non-peak into peak time</strong> (or back). The calculator uses the rate when your ticket starts, and shows the price at the other rate too. The Parkin app shows the exact price before you pay.</li>
+        <li><strong>Ramadan peak hours.</strong> In Ramadan 2026 parking was paid 8 AM&ndash;6 PM and 8 PM&ndash;midnight. The RTA announces the timings each year.</li>
+        <li><strong>Holiday rules for 24-hour zones</strong> and one-off free days. Check the RTA or Parkin announcement for each holiday.</li>
+        <li><strong>Mall car parks</strong> run by Parkin. Parkin lists the first 3 hours free at City Centre Deira and the first 4 hours free at Mall of the Emirates, with charges after that.</li>
+        <li><strong>Seasonal cards and permits.</strong> If you park in the same place most days, compare with a Parkin subscription in the app.</li>
+      </ul>
+    </section>
+
+    <section class="wrap prose" id="faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>Is parking free on Sunday in Dubai?</summary><p>Yes, on public street parking and in public car parks (plots), unless the sign says the zone is paid 24 hours or every day. Multi-storey car parks and some areas such as Business Bay (GP) still charge.</p></details>
+      <details><summary>What time is paid parking in Dubai?</summary><p>Most zones: 8 AM to 10 PM, Monday to Saturday. International City and Business Bay charge until midnight. Mosque zones (M, MP), Al Quoz (N), the fruit and vegetable market (V) and zone W charge 24 hours.</p></details>
+      <details><summary>What are peak hours for Dubai parking?</summary><p>8 to 10 AM and 4 to 8 PM, Monday to Saturday. Non-peak hours are 10 AM to 4 PM and 8 to 10 PM.</p></details>
+      <details><summary>How do I pay?</summary><p>In the Parkin app, by SMS to 7275 (the SMS costs 30 fils extra), or at a meter. The SMS format is on the sign: your plate number, the zone number and the hours.</p></details>
+      <details><summary>What is the fine for not paying?</summary><p>AED 150 for parking without a ticket and AED 100 for staying past the paid time, according to published fine lists. Roadside spaces usually allow a stay of up to 4 hours.</p></details>
+      <details><summary>Do you store what I enter?</summary><p>No. The calculation happens on your device. Nothing is sent or saved. See the <a href="../privacy.html">privacy page</a>.</p></details>
+    </section>
+
+    <section class="wrap prose" id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.parkin.ae/parking-information" rel="noopener">Parkin: Parking Information, Parking zones info</a> (ticket prices for every zone, charging, peak and non-peak hours, multi-storey car parks, event rate in zone X, mall car parks).</li>
+        <li><a href="https://www.thenationalnews.com/news/uae/2026/05/30/what-are-the-new-charges-for-drivers-as-dubai-introduces-5-per-cent-vat-on-toll-and-parking-fees-from-monday/" rel="noopener">The National, 30 May 2026: 5% VAT on parking from 1 June 2026</a>.</li>
+        <li><a href="https://gulfnews.com/1.500766863" rel="noopener">Gulf News, 1 Dec 2026: free public parking on public holidays, multi-storey still charged</a>.</li>
+        <li><a href="https://www.khaleejtimes.com/ramadan/ramadan-2026-paid-parking-rates-timings-dubai-abu-dhabi-sharjah" rel="noopener">Khaleej Times: Ramadan 2026 parking timings</a>.</li>
+      </ul>
+      <p class="fine">Checked on 21 December 2026. Parkin can change tariffs and zones; the sign at the parking space always wins.</p>
+    </section>
+
+    <section class="wrap prose tools-strip" aria-label="More free tools">
+      <h2>More free tools</h2>
+      <a class="tool-link" href="../dubai-dewa-bill-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect width="32" height="32" rx="7" fill="#1d2a44"/><path d="M14 4L7 18h6l-2 10 9-15h-6l3-9z" fill="#f2a541"/><path d="M24.5 15c-2.6 3.4-3.9 5.6-3.9 7.3a3.9 3.9 0 0 0 7.8 0c0-1.7-1.3-3.9-3.9-7.3z" fill="#4fb3d9"/></svg>
+        <div><strong>DEWA bill calculator</strong><span>Estimate your Dubai electricity and water bill from your meter readings.</span></div>
+      </a>
+      <a class="tool-link" href="../uae-loan-emi-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="3" y="7" width="26" height="18" rx="5" fill="#1f7a6d"/><circle cx="16" cy="16" r="5" fill="#f2a541"/><rect x="3" y="7" width="26" height="4" fill="#1d2a44"/></svg>
+        <div><strong>UAE loan EMI calculator</strong><span>Monthly instalment for a car or personal loan, flat or reducing rate.</span></div>
+      </a>
+      <a class="tool-link" href="../uae-vat-calculator/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="3" y="3" width="26" height="26" rx="6" fill="#f2a541"/><text x="16" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="11" fill="#1d2a44">5%</text></svg>
+        <div><strong>UAE VAT calculator</strong><span>Add or remove 5% VAT from any amount.</span></div>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A free estimate, not an official Parkin or RTA tool. Prices from Parkin&rsquo;s published tariffs; the sign and the Parkin app show what you pay.</p>
+      <p><a href="../">Age calculator</a> &middot; <a href="../uae-gratuity-calculator/">Gratuity calculator</a> &middot; <a href="../uae-working-days-calculator/">Working days calculator</a> &middot; <a href="../uae-vat-calculator/">VAT calculator</a> &middot; <a href="../uae-overtime-calculator/">Overtime calculator</a> &middot; <a href="../uae-leave-salary-calculator/">Leave salary calculator</a> &middot; <a href="../uae-loan-emi-calculator/">Loan EMI calculator</a> &middot; <a href="../uae-home-loan-calculator/">Home loan calculator</a> &middot; <a href="../dubai-dewa-bill-calculator/">DEWA bill calculator</a> &middot; <a href="../uae-zakat-calculator/">Zakat calculator</a> &middot; <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="../uae-overtime-calculator/overtime.js"></script>
+  <script src="parking.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
